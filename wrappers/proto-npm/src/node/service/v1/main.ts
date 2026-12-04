@@ -26,6 +26,7 @@ import {
   SearchUsernamesRequest,
   SearchUsernamesResponse,
 } from "./search.js";
+import { ServerMembersGetRequest, ServerMembersGetResponse } from "./server_members.js";
 import { ServersCreateRequest, ServersCreateResponse } from "./servers.js";
 import {
   UsersCreateRequest,
@@ -164,6 +165,17 @@ export const ChatyServiceService = {
       Buffer.from(ServersCreateResponse.encode(value).finish()),
     responseDeserialize: (value: Buffer): ServersCreateResponse => ServersCreateResponse.decode(value),
   },
+  serverMembersGet: {
+    path: "/service.v1.ChatyService/ServerMembersGet",
+    requestStream: false,
+    responseStream: false,
+    requestSerialize: (value: ServerMembersGetRequest): Buffer =>
+      Buffer.from(ServerMembersGetRequest.encode(value).finish()),
+    requestDeserialize: (value: Buffer): ServerMembersGetRequest => ServerMembersGetRequest.decode(value),
+    responseSerialize: (value: ServerMembersGetResponse): Buffer =>
+      Buffer.from(ServerMembersGetResponse.encode(value).finish()),
+    responseDeserialize: (value: Buffer): ServerMembersGetResponse => ServerMembersGetResponse.decode(value),
+  },
 } as const;
 
 export interface ChatyServiceServer extends UntypedServiceImplementation {
@@ -179,6 +191,7 @@ export interface ChatyServiceServer extends UntypedServiceImplementation {
   searchMessage: handleUnaryCall<SearchMessageRequest, SearchMessageResponse>;
   messagesGet: handleUnaryCall<MessagesGetRequest, MessagesGetResponse>;
   serversCreate: handleUnaryCall<ServersCreateRequest, ServersCreateResponse>;
+  serverMembersGet: handleUnaryCall<ServerMembersGetRequest, ServerMembersGetResponse>;
 }
 
 export interface ChatyServiceClient extends Client {
@@ -361,6 +374,21 @@ export interface ChatyServiceClient extends Client {
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: ServersCreateResponse) => void,
+  ): ClientUnaryCall;
+  serverMembersGet(
+    request: ServerMembersGetRequest,
+    callback: (error: ServiceError | null, response: ServerMembersGetResponse) => void,
+  ): ClientUnaryCall;
+  serverMembersGet(
+    request: ServerMembersGetRequest,
+    metadata: Metadata,
+    callback: (error: ServiceError | null, response: ServerMembersGetResponse) => void,
+  ): ClientUnaryCall;
+  serverMembersGet(
+    request: ServerMembersGetRequest,
+    metadata: Metadata,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: ServerMembersGetResponse) => void,
   ): ClientUnaryCall;
 }
 

@@ -10,6 +10,7 @@ export * as MessagesDb from './messages_db.js';
 export * as RolesDb from './roles_db.js';
 export * as Search from './search.js';
 export * as ServerBansDb from './server_bans_db.js';
+export * as ServerMembers from './server_members.js';
 export * as ServerMembersDb from './server_members_db.js';
 export * as Servers from './servers.js';
 export * as ServersDb from './servers_db.js';

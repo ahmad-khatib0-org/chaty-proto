@@ -11,6 +11,7 @@ export * as RolesDb from './roles_db_pb.js';
 export * as Search from './search_pb.js';
 export * as ServerBansDb from './server_bans_db_pb.js';
 export * as ServerMembersDb from './server_members_db_pb.js';
+export * as ServerMembers from './server_members_pb.js';
 export * as ServersDb from './servers_db_pb.js';
 export * as Servers from './servers_pb.js';
 export * as UsersDb from './users_db_pb.js';

@@ -6,8 +6,9 @@ import "service/v1/channels.proto";
 import "service/v1/groups.proto";
 import "service/v1/messages.proto";
 import "service/v1/search.proto";
-import "service/v1/users.proto";
+import "service/v1/server_members.proto";
 import "service/v1/servers.proto";
+import "service/v1/users.proto";
 
 service ChatyService {
   rpc UsersCreate(UsersCreateRequest) returns (UsersCreateResponse);
@@ -22,4 +23,5 @@ service ChatyService {
   rpc SearchMessage(SearchMessageRequest) returns (SearchMessageResponse);
   rpc MessagesGet(MessagesGetRequest) returns (MessagesGetResponse);
   rpc ServersCreate(ServersCreateRequest) returns (ServersCreateResponse);
+  rpc ServerMembersGet(ServerMembersGetRequest) returns (ServerMembersGetResponse);
 }

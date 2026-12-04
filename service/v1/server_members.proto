@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package service.v1;
+
+import "service/v1/server_members_db.proto";
+import "service/v1/users.proto";
+import "shared/v1/error.proto";
+
+// Getting the members of a server
+message ServerMembersGetRequest {
+  // Whether to exclude offline users
+  optional bool exclude_offline = 1;
+}
+
+message ServerMembersGetResponse {
+  oneof response {
+    ServerMembersGetResponseData data = 1;
+    shared.v1.AppError error = 2;
+  }
+}
+
+message ServerMembersGetResponseData {
+  repeated service.v1.ServerMember members = 1;
+  repeated service.v1.APIUser users = 2;
+}

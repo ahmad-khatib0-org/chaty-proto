@@ -10,6 +10,7 @@ import { ChannelsGetRequest, ChannelsGetResponse } from "./channels";
 import { GroupsCreateRequest, GroupsCreateResponse, GroupsListRequest, GroupsListResponse } from "./groups";
 import { MessagesGetRequest, MessagesGetResponse } from "./messages";
 import { SearchMessageRequest, SearchMessageResponse, SearchUsernamesRequest, SearchUsernamesResponse } from "./search";
+import { ServerMembersGetRequest, ServerMembersGetResponse } from "./server_members";
 import { ServersCreateRequest, ServersCreateResponse } from "./servers";
 import {
   UsersCreateRequest,
@@ -39,6 +40,7 @@ export interface ChatyService {
   SearchMessage(request: SearchMessageRequest): Promise<SearchMessageResponse>;
   MessagesGet(request: MessagesGetRequest): Promise<MessagesGetResponse>;
   ServersCreate(request: ServersCreateRequest): Promise<ServersCreateResponse>;
+  ServerMembersGet(request: ServerMembersGetRequest): Promise<ServerMembersGetResponse>;
 }
 
 export const ChatyServiceServiceName = "service.v1.ChatyService";
@@ -60,6 +62,7 @@ export class ChatyServiceClientImpl implements ChatyService {
     this.SearchMessage = this.SearchMessage.bind(this);
     this.MessagesGet = this.MessagesGet.bind(this);
     this.ServersCreate = this.ServersCreate.bind(this);
+    this.ServerMembersGet = this.ServerMembersGet.bind(this);
   }
   UsersCreate(request: UsersCreateRequest): Promise<UsersCreateResponse> {
     const data = UsersCreateRequest.encode(request).finish();
@@ -131,6 +134,12 @@ export class ChatyServiceClientImpl implements ChatyService {
     const data = ServersCreateRequest.encode(request).finish();
     const promise = this.rpc.request(this.service, "ServersCreate", data);
     return promise.then((data) => ServersCreateResponse.decode(new BinaryReader(data)));
+  }
+
+  ServerMembersGet(request: ServerMembersGetRequest): Promise<ServerMembersGetResponse> {
+    const data = ServerMembersGetRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "ServerMembersGet", data);
+    return promise.then((data) => ServerMembersGetResponse.decode(new BinaryReader(data)));
   }
 }
 
