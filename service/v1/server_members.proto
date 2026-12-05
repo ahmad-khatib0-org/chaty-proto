@@ -8,8 +8,10 @@ import "shared/v1/error.proto";
 
 // Getting the members of a server
 message ServerMembersGetRequest {
+  // server id to fetch members for
+  string server_id = 1;
   // Whether to exclude offline users
-  optional bool exclude_offline = 1;
+  optional bool exclude_offline = 2;
 }
 
 message ServerMembersGetResponse {

@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file service/v1/server_members.proto.
  */
 export const file_service_v1_server_members: GenFile = /*@__PURE__*/
-  fileDesc("Ch9zZXJ2aWNlL3YxL3NlcnZlcl9tZW1iZXJzLnByb3RvEgpzZXJ2aWNlLnYxIksKF1NlcnZlck1lbWJlcnNHZXRSZXF1ZXN0EhwKD2V4Y2x1ZGVfb2ZmbGluZRgBIAEoCEgAiAEBQhIKEF9leGNsdWRlX29mZmxpbmUihgEKGFNlcnZlck1lbWJlcnNHZXRSZXNwb25zZRI4CgRkYXRhGAEgASgLMiguc2VydmljZS52MS5TZXJ2ZXJNZW1iZXJzR2V0UmVzcG9uc2VEYXRhSAASJAoFZXJyb3IYAiABKAsyEy5zaGFyZWQudjEuQXBwRXJyb3JIAEIKCghyZXNwb25zZSJtChxTZXJ2ZXJNZW1iZXJzR2V0UmVzcG9uc2VEYXRhEikKB21lbWJlcnMYASADKAsyGC5zZXJ2aWNlLnYxLlNlcnZlck1lbWJlchIiCgV1c2VycxgCIAMoCzITLnNlcnZpY2UudjEuQVBJVXNlcmIGcHJvdG8z", [file_service_v1_server_members_db, file_service_v1_users, file_shared_v1_error]);
+  fileDesc("Ch9zZXJ2aWNlL3YxL3NlcnZlcl9tZW1iZXJzLnByb3RvEgpzZXJ2aWNlLnYxIl4KF1NlcnZlck1lbWJlcnNHZXRSZXF1ZXN0EhEKCXNlcnZlcl9pZBgBIAEoCRIcCg9leGNsdWRlX29mZmxpbmUYAiABKAhIAIgBAUISChBfZXhjbHVkZV9vZmZsaW5lIoYBChhTZXJ2ZXJNZW1iZXJzR2V0UmVzcG9uc2USOAoEZGF0YRgBIAEoCzIoLnNlcnZpY2UudjEuU2VydmVyTWVtYmVyc0dldFJlc3BvbnNlRGF0YUgAEiQKBWVycm9yGAIgASgLMhMuc2hhcmVkLnYxLkFwcEVycm9ySABCCgoIcmVzcG9uc2UibQocU2VydmVyTWVtYmVyc0dldFJlc3BvbnNlRGF0YRIpCgdtZW1iZXJzGAEgAygLMhguc2VydmljZS52MS5TZXJ2ZXJNZW1iZXISIgoFdXNlcnMYAiADKAsyEy5zZXJ2aWNlLnYxLkFQSVVzZXJiBnByb3RvMw", [file_service_v1_server_members_db, file_service_v1_users, file_shared_v1_error]);
 
 /**
  * Getting the members of a server
@@ -25,9 +25,16 @@ export const file_service_v1_server_members: GenFile = /*@__PURE__*/
  */
 export type ServerMembersGetRequest = Message<"service.v1.ServerMembersGetRequest"> & {
   /**
+   * server id to fetch members for
+   *
+   * @generated from field: string server_id = 1;
+   */
+  serverId: string;
+
+  /**
    * Whether to exclude offline users
    *
-   * @generated from field: optional bool exclude_offline = 1;
+   * @generated from field: optional bool exclude_offline = 2;
    */
   excludeOffline?: boolean;
 };

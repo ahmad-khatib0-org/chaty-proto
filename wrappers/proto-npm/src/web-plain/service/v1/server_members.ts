@@ -14,6 +14,8 @@ export const protobufPackage = "service.v1";
 
 /** Getting the members of a server */
 export interface ServerMembersGetRequest {
+  /** server id to fetch members for */
+  serverId: string;
   /** Whether to exclude offline users */
   excludeOffline?: boolean | undefined;
 }
@@ -29,13 +31,16 @@ export interface ServerMembersGetResponseData {
 }
 
 function createBaseServerMembersGetRequest(): ServerMembersGetRequest {
-  return { excludeOffline: undefined };
+  return { serverId: "", excludeOffline: undefined };
 }
 
 export const ServerMembersGetRequest: MessageFns<ServerMembersGetRequest> = {
   encode(message: ServerMembersGetRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.serverId !== "") {
+      writer.uint32(10).string(message.serverId);
+    }
     if (message.excludeOffline !== undefined) {
-      writer.uint32(8).bool(message.excludeOffline);
+      writer.uint32(16).bool(message.excludeOffline);
     }
     return writer;
   },
@@ -48,7 +53,15 @@ export const ServerMembersGetRequest: MessageFns<ServerMembersGetRequest> = {
       const tag = reader.uint32();
       switch (tag >>> 3) {
         case 1: {
-          if (tag !== 8) {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.serverId = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
             break;
           }
 
@@ -65,11 +78,17 @@ export const ServerMembersGetRequest: MessageFns<ServerMembersGetRequest> = {
   },
 
   fromJSON(object: any): ServerMembersGetRequest {
-    return { excludeOffline: isSet(object.excludeOffline) ? globalThis.Boolean(object.excludeOffline) : undefined };
+    return {
+      serverId: isSet(object.serverId) ? globalThis.String(object.serverId) : "",
+      excludeOffline: isSet(object.excludeOffline) ? globalThis.Boolean(object.excludeOffline) : undefined,
+    };
   },
 
   toJSON(message: ServerMembersGetRequest): unknown {
     const obj: any = {};
+    if (message.serverId !== "") {
+      obj.serverId = message.serverId;
+    }
     if (message.excludeOffline !== undefined) {
       obj.excludeOffline = message.excludeOffline;
     }
@@ -81,6 +100,7 @@ export const ServerMembersGetRequest: MessageFns<ServerMembersGetRequest> = {
   },
   fromPartial<I extends Exact<DeepPartial<ServerMembersGetRequest>, I>>(object: I): ServerMembersGetRequest {
     const message = createBaseServerMembersGetRequest();
+    message.serverId = object.serverId ?? "";
     message.excludeOffline = object.excludeOffline ?? undefined;
     return message;
   },

@@ -1692,10 +1692,13 @@ pub struct SearchMessageResponseData {
 }
 /// Getting the members of a server
 #[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ServerMembersGetRequest {
+    /// server id to fetch members for
+    #[prost(string, tag = "1")]
+    pub server_id: ::prost::alloc::string::String,
     /// Whether to exclude offline users
-    #[prost(bool, optional, tag = "1")]
+    #[prost(bool, optional, tag = "2")]
     pub exclude_offline: ::core::option::Option<bool>,
 }
 #[derive(serde::Serialize, serde::Deserialize)]

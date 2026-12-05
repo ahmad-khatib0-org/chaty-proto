@@ -9,10 +9,12 @@ from typing import ClassVar as _ClassVar, Iterable as _Iterable, Mapping as _Map
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class ServerMembersGetRequest(_message.Message):
-    __slots__ = ("exclude_offline",)
+    __slots__ = ("server_id", "exclude_offline")
+    SERVER_ID_FIELD_NUMBER: _ClassVar[int]
     EXCLUDE_OFFLINE_FIELD_NUMBER: _ClassVar[int]
+    server_id: str
     exclude_offline: bool
-    def __init__(self, exclude_offline: bool = ...) -> None: ...
+    def __init__(self, server_id: _Optional[str] = ..., exclude_offline: bool = ...) -> None: ...
 
 class ServerMembersGetResponse(_message.Message):
     __slots__ = ("data", "error")

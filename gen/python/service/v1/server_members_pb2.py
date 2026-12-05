@@ -27,7 +27,7 @@ from service.v1 import users_pb2 as service_dot_v1_dot_users__pb2
 from shared.v1 import error_pb2 as shared_dot_v1_dot_error__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1fservice/v1/server_members.proto\x12\nservice.v1\x1a\"service/v1/server_members_db.proto\x1a\x16service/v1/users.proto\x1a\x15shared/v1/error.proto\"K\n\x17ServerMembersGetRequest\x12\x1c\n\x0f\x65xclude_offline\x18\x01 \x01(\x08H\x00\x88\x01\x01\x42\x12\n\x10_exclude_offline\"\x86\x01\n\x18ServerMembersGetResponse\x12\x38\n\x04\x64\x61ta\x18\x01 \x01(\x0b\x32(.service.v1.ServerMembersGetResponseDataH\x00\x12$\n\x05\x65rror\x18\x02 \x01(\x0b\x32\x13.shared.v1.AppErrorH\x00\x42\n\n\x08response\"m\n\x1cServerMembersGetResponseData\x12)\n\x07members\x18\x01 \x03(\x0b\x32\x18.service.v1.ServerMember\x12\"\n\x05users\x18\x02 \x03(\x0b\x32\x13.service.v1.APIUserb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1fservice/v1/server_members.proto\x12\nservice.v1\x1a\"service/v1/server_members_db.proto\x1a\x16service/v1/users.proto\x1a\x15shared/v1/error.proto\"^\n\x17ServerMembersGetRequest\x12\x11\n\tserver_id\x18\x01 \x01(\t\x12\x1c\n\x0f\x65xclude_offline\x18\x02 \x01(\x08H\x00\x88\x01\x01\x42\x12\n\x10_exclude_offline\"\x86\x01\n\x18ServerMembersGetResponse\x12\x38\n\x04\x64\x61ta\x18\x01 \x01(\x0b\x32(.service.v1.ServerMembersGetResponseDataH\x00\x12$\n\x05\x65rror\x18\x02 \x01(\x0b\x32\x13.shared.v1.AppErrorH\x00\x42\n\n\x08response\"m\n\x1cServerMembersGetResponseData\x12)\n\x07members\x18\x01 \x03(\x0b\x32\x18.service.v1.ServerMember\x12\"\n\x05users\x18\x02 \x03(\x0b\x32\x13.service.v1.APIUserb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,9 +35,9 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'service.v1.server_members_p
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_SERVERMEMBERSGETREQUEST']._serialized_start=130
-  _globals['_SERVERMEMBERSGETREQUEST']._serialized_end=205
-  _globals['_SERVERMEMBERSGETRESPONSE']._serialized_start=208
-  _globals['_SERVERMEMBERSGETRESPONSE']._serialized_end=342
-  _globals['_SERVERMEMBERSGETRESPONSEDATA']._serialized_start=344
-  _globals['_SERVERMEMBERSGETRESPONSEDATA']._serialized_end=453
+  _globals['_SERVERMEMBERSGETREQUEST']._serialized_end=224
+  _globals['_SERVERMEMBERSGETRESPONSE']._serialized_start=227
+  _globals['_SERVERMEMBERSGETRESPONSE']._serialized_end=361
+  _globals['_SERVERMEMBERSGETRESPONSEDATA']._serialized_start=363
+  _globals['_SERVERMEMBERSGETRESPONSEDATA']._serialized_end=472
 # @@protoc_insertion_point(module_scope)
