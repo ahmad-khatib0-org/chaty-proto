@@ -1,4 +1,5 @@
 from service.v1 import channels_db_pb2 as _channels_db_pb2
+from service.v1 import users_pb2 as _users_pb2
 from shared.v1 import error_pb2 as _error_pb2
 from shared.v1 import pagination_pb2 as _pagination_pb2
 from google.protobuf.internal import containers as _containers
@@ -65,3 +66,23 @@ class GroupsListItem(_message.Message):
     group: _channels_db_pb2.ChannelGroup
     created_at: int
     def __init__(self, id: _Optional[str] = ..., group: _Optional[_Union[_channels_db_pb2.ChannelGroup, _Mapping]] = ..., created_at: _Optional[int] = ...) -> None: ...
+
+class GroupsRecipientsGetRequest(_message.Message):
+    __slots__ = ("channel_id",)
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    def __init__(self, channel_id: _Optional[str] = ...) -> None: ...
+
+class GroupsRecipientsGetResponse(_message.Message):
+    __slots__ = ("data", "error")
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    data: GroupsRecipientsGetResponseData
+    error: _error_pb2.AppError
+    def __init__(self, data: _Optional[_Union[GroupsRecipientsGetResponseData, _Mapping]] = ..., error: _Optional[_Union[_error_pb2.AppError, _Mapping]] = ...) -> None: ...
+
+class GroupsRecipientsGetResponseData(_message.Message):
+    __slots__ = ("users",)
+    USERS_FIELD_NUMBER: _ClassVar[int]
+    users: _containers.RepeatedCompositeFieldContainer[_users_pb2.APIUser]
+    def __init__(self, users: _Optional[_Iterable[_Union[_users_pb2.APIUser, _Mapping]]] = ...) -> None: ...

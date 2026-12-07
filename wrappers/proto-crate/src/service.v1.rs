@@ -407,6 +407,396 @@ pub struct EmojiParentServer {
 pub struct EmojiParentDetached {}
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
+pub struct User {
+    /// ulid
+    #[prost(string, tag = "1")]
+    pub id: ::prost::alloc::string::String,
+    /// 64 char
+    #[prost(string, tag = "2")]
+    pub username: ::prost::alloc::string::String,
+    /// 255 char
+    #[prost(string, tag = "3")]
+    pub email: ::prost::alloc::string::String,
+    #[prost(string, tag = "4")]
+    pub password: ::prost::alloc::string::String,
+    /// 64 char
+    #[prost(string, optional, tag = "5")]
+    pub display_name: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(int32, optional, tag = "6")]
+    pub badges: ::core::option::Option<i32>,
+    /// 510 char
+    #[prost(string, optional, tag = "7")]
+    pub status_text: ::core::option::Option<::prost::alloc::string::String>,
+    /// 32 char
+    #[prost(enumeration = "UserStatus", optional, tag = "8")]
+    pub status_presence: ::core::option::Option<i32>,
+    /// text
+    #[prost(string, optional, tag = "9")]
+    pub profile_content: ::core::option::Option<::prost::alloc::string::String>,
+    /// ulid (26 chars) Reference to files collection
+    #[prost(string, optional, tag = "10")]
+    pub profile_background_id: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(bool, tag = "11")]
+    pub privileged: bool,
+    #[prost(int64, optional, tag = "12")]
+    pub suspended_until: ::core::option::Option<i64>,
+    /// unix timestamp miliseconds
+    #[prost(int64, tag = "13")]
+    pub created_at: i64,
+    /// unix timestamp miliseconds
+    #[prost(int64, tag = "14")]
+    pub updated_at: i64,
+    #[prost(bool, tag = "15")]
+    pub verified: bool,
+    #[prost(message, optional, tag = "16")]
+    pub avatar: ::core::option::Option<super::super::shared::v1::File>,
+    #[prost(message, repeated, tag = "17")]
+    pub relations: ::prost::alloc::vec::Vec<UserRelationship>,
+    #[prost(message, optional, tag = "18")]
+    pub bot: ::core::option::Option<Bot>,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UserRelationship {
+    #[prost(string, tag = "1")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(enumeration = "UserRelationshipStatus", tag = "2")]
+    pub status: i32,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum UserStatus {
+    Online = 0,
+    Idle = 1,
+    Focus = 2,
+    Busy = 3,
+    Invisible = 4,
+}
+impl UserStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Online => "USER_STATUS_ONLINE",
+            Self::Idle => "USER_STATUS_IDLE",
+            Self::Focus => "USER_STATUS_FOCUS",
+            Self::Busy => "USER_STATUS_BUSY",
+            Self::Invisible => "USER_STATUS_INVISIBLE",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "USER_STATUS_ONLINE" => Some(Self::Online),
+            "USER_STATUS_IDLE" => Some(Self::Idle),
+            "USER_STATUS_FOCUS" => Some(Self::Focus),
+            "USER_STATUS_BUSY" => Some(Self::Busy),
+            "USER_STATUS_INVISIBLE" => Some(Self::Invisible),
+            _ => None,
+        }
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum UserRelationshipStatus {
+    None = 0,
+    /// Self
+    User = 1,
+    Friend = 2,
+    /// Friend request sent
+    Outgoing = 3,
+    /// Friend request received
+    Incoming = 4,
+    /// You blocked them
+    Blocked = 5,
+    /// They blocked you
+    BlockedOther = 6,
+}
+impl UserRelationshipStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::None => "USER_RELATIONSHIP_STATUS_NONE",
+            Self::User => "USER_RELATIONSHIP_STATUS_USER",
+            Self::Friend => "USER_RELATIONSHIP_STATUS_FRIEND",
+            Self::Outgoing => "USER_RELATIONSHIP_STATUS_OUTGOING",
+            Self::Incoming => "USER_RELATIONSHIP_STATUS_INCOMING",
+            Self::Blocked => "USER_RELATIONSHIP_STATUS_BLOCKED",
+            Self::BlockedOther => "USER_RELATIONSHIP_STATUS_BLOCKED_OTHER",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "USER_RELATIONSHIP_STATUS_NONE" => Some(Self::None),
+            "USER_RELATIONSHIP_STATUS_USER" => Some(Self::User),
+            "USER_RELATIONSHIP_STATUS_FRIEND" => Some(Self::Friend),
+            "USER_RELATIONSHIP_STATUS_OUTGOING" => Some(Self::Outgoing),
+            "USER_RELATIONSHIP_STATUS_INCOMING" => Some(Self::Incoming),
+            "USER_RELATIONSHIP_STATUS_BLOCKED" => Some(Self::Blocked),
+            "USER_RELATIONSHIP_STATUS_BLOCKED_OTHER" => Some(Self::BlockedOther),
+            _ => None,
+        }
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ApiUser {
+    /// ulid
+    #[prost(string, tag = "1")]
+    pub id: ::prost::alloc::string::String,
+    /// 64 char
+    #[prost(string, tag = "2")]
+    pub username: ::prost::alloc::string::String,
+    /// 255 char
+    #[prost(string, tag = "3")]
+    pub email: ::prost::alloc::string::String,
+    /// User's relationship with another user (or themselves)
+    /// options: "None" | "User" | "Friend" | "Outgoing" | "Incoming" | "Blocked" | "BlockedOther";
+    #[prost(string, tag = "4")]
+    pub relationship: ::prost::alloc::string::String,
+    /// 64 char
+    #[prost(string, optional, tag = "5")]
+    pub display_name: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(int32, optional, tag = "6")]
+    pub badges: ::core::option::Option<i32>,
+    /// 510 char
+    #[prost(string, optional, tag = "7")]
+    pub status_text: ::core::option::Option<::prost::alloc::string::String>,
+    /// 32 char
+    #[prost(enumeration = "UserStatus", optional, tag = "8")]
+    pub status_presence: ::core::option::Option<i32>,
+    /// text
+    #[prost(string, optional, tag = "9")]
+    pub profile_content: ::core::option::Option<::prost::alloc::string::String>,
+    /// ulid (26 chars) Reference to files collection
+    #[prost(string, optional, tag = "10")]
+    pub profile_background_id: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(bool, tag = "11")]
+    pub privileged: bool,
+    #[prost(int64, optional, tag = "12")]
+    pub suspended_until: ::core::option::Option<i64>,
+    /// unix timestamp miliseconds
+    #[prost(int64, tag = "13")]
+    pub created_at: i64,
+    /// unix timestamp miliseconds
+    #[prost(int64, tag = "14")]
+    pub updated_at: i64,
+    #[prost(bool, tag = "15")]
+    pub verified: bool,
+    #[prost(message, optional, tag = "16")]
+    pub avatar: ::core::option::Option<super::super::shared::v1::File>,
+    #[prost(message, repeated, tag = "17")]
+    pub relations: ::prost::alloc::vec::Vec<UserRelationship>,
+    #[prost(message, optional, tag = "18")]
+    pub bot: ::core::option::Option<Bot>,
+    #[prost(bool, optional, tag = "19")]
+    pub online: ::core::option::Option<bool>,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersCreateRequest {
+    #[prost(string, tag = "1")]
+    pub email: ::prost::alloc::string::String,
+    #[prost(string, tag = "2")]
+    pub password: ::prost::alloc::string::String,
+    #[prost(string, tag = "3")]
+    pub username: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersCreateResponse {
+    #[prost(oneof = "users_create_response::Response", tags = "1, 2")]
+    pub response: ::core::option::Option<users_create_response::Response>,
+}
+/// Nested message and enum types in `UsersCreateResponse`.
+pub mod users_create_response {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Response {
+        #[prost(message, tag = "1")]
+        Data(super::UsersCreateResponseData),
+        #[prost(message, tag = "2")]
+        Error(super::super::super::shared::v1::AppError),
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersCreateResponseData {
+    #[prost(string, tag = "1")]
+    pub message: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersLoginRequest {
+    #[prost(string, tag = "1")]
+    pub email: ::prost::alloc::string::String,
+    #[prost(string, tag = "2")]
+    pub password: ::prost::alloc::string::String,
+    #[prost(string, tag = "3")]
+    pub mfa: ::prost::alloc::string::String,
+    #[prost(string, tag = "4")]
+    pub login_challenge: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersLoginResponse {
+    #[prost(oneof = "users_login_response::Response", tags = "1, 2")]
+    pub response: ::core::option::Option<users_login_response::Response>,
+}
+/// Nested message and enum types in `UsersLoginResponse`.
+pub mod users_login_response {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Response {
+        #[prost(message, tag = "1")]
+        Data(super::UsersLoginResponseData),
+        #[prost(message, tag = "2")]
+        Error(super::super::super::shared::v1::AppError),
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersLoginResponseData {
+    #[prost(string, tag = "1")]
+    pub redirect_to: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersEmailConfirmationRequest {
+    #[prost(string, tag = "1")]
+    pub token: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersEmailConfirmationResponse {
+    #[prost(oneof = "users_email_confirmation_response::Response", tags = "1, 2")]
+    pub response: ::core::option::Option<users_email_confirmation_response::Response>,
+}
+/// Nested message and enum types in `UsersEmailConfirmationResponse`.
+pub mod users_email_confirmation_response {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Response {
+        #[prost(message, tag = "1")]
+        Data(super::UsersEmailConfirmationResponseData),
+        #[prost(message, tag = "2")]
+        Error(super::super::super::shared::v1::AppError),
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersEmailConfirmationResponseData {
+    #[prost(string, tag = "1")]
+    pub message: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersForgotPasswordRequest {
+    #[prost(string, tag = "1")]
+    pub email: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersForgotPasswordResponse {
+    #[prost(oneof = "users_forgot_password_response::Response", tags = "1, 2")]
+    pub response: ::core::option::Option<users_forgot_password_response::Response>,
+}
+/// Nested message and enum types in `UsersForgotPasswordResponse`.
+pub mod users_forgot_password_response {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Response {
+        #[prost(message, tag = "1")]
+        Data(super::UsersForgotPasswordResponseData),
+        #[prost(message, tag = "2")]
+        Error(super::super::super::shared::v1::AppError),
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersForgotPasswordResponseData {
+    #[prost(string, tag = "1")]
+    pub message: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersResetPasswordRequest {
+    #[prost(string, tag = "1")]
+    pub token: ::prost::alloc::string::String,
+    #[prost(string, tag = "2")]
+    pub password: ::prost::alloc::string::String,
+    #[prost(string, tag = "3")]
+    pub password_confirmation: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersResetPasswordResponse {
+    #[prost(oneof = "users_reset_password_response::Response", tags = "1, 2")]
+    pub response: ::core::option::Option<users_reset_password_response::Response>,
+}
+/// Nested message and enum types in `UsersResetPasswordResponse`.
+pub mod users_reset_password_response {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Response {
+        #[prost(message, tag = "1")]
+        Data(super::UsersResetPasswordResponseData),
+        #[prost(message, tag = "2")]
+        Error(super::super::super::shared::v1::AppError),
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UsersResetPasswordResponseData {
+    #[prost(string, tag = "1")]
+    pub message: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum UserFlag {
+    Unspecified = 0,
+    SuspendedUntil = 1,
+    Deleted = 2,
+    Banned = 4,
+    Spam = 8,
+}
+impl UserFlag {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "USER_FLAG_UNSPECIFIED",
+            Self::SuspendedUntil => "USER_FLAG_SUSPENDED_UNTIL",
+            Self::Deleted => "USER_FLAG_DELETED",
+            Self::Banned => "USER_FLAG_BANNED",
+            Self::Spam => "USER_FLAG_SPAM",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "USER_FLAG_UNSPECIFIED" => Some(Self::Unspecified),
+            "USER_FLAG_SUSPENDED_UNTIL" => Some(Self::SuspendedUntil),
+            "USER_FLAG_DELETED" => Some(Self::Deleted),
+            "USER_FLAG_BANNED" => Some(Self::Banned),
+            "USER_FLAG_SPAM" => Some(Self::Spam),
+            _ => None,
+        }
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct GroupsCreateRequest {
     #[prost(string, tag = "1")]
     pub name: ::prost::alloc::string::String,
@@ -481,6 +871,37 @@ pub struct GroupsListItem {
     pub group: ::core::option::Option<ChannelGroup>,
     #[prost(int64, tag = "3")]
     pub created_at: i64,
+}
+/// Getting the recipients of a group channel
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GroupsRecipientsGetRequest {
+    /// channel id (the group id) to fetch recipients for
+    #[prost(string, tag = "1")]
+    pub channel_id: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GroupsRecipientsGetResponse {
+    #[prost(oneof = "groups_recipients_get_response::Response", tags = "1, 2")]
+    pub response: ::core::option::Option<groups_recipients_get_response::Response>,
+}
+/// Nested message and enum types in `GroupsRecipientsGetResponse`.
+pub mod groups_recipients_get_response {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Response {
+        #[prost(message, tag = "1")]
+        Data(super::GroupsRecipientsGetResponseData),
+        #[prost(message, tag = "2")]
+        Error(super::super::super::shared::v1::AppError),
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GroupsRecipientsGetResponseData {
+    #[prost(message, repeated, tag = "1")]
+    pub users: ::prost::alloc::vec::Vec<ApiUser>,
 }
 /// ===========================================
 /// MESSAGE WEBHOOK
@@ -1044,396 +1465,6 @@ pub struct ServerMember {
     pub can_publish: bool,
     #[prost(bool, tag = "10")]
     pub can_receive: bool,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct User {
-    /// ulid
-    #[prost(string, tag = "1")]
-    pub id: ::prost::alloc::string::String,
-    /// 64 char
-    #[prost(string, tag = "2")]
-    pub username: ::prost::alloc::string::String,
-    /// 255 char
-    #[prost(string, tag = "3")]
-    pub email: ::prost::alloc::string::String,
-    #[prost(string, tag = "4")]
-    pub password: ::prost::alloc::string::String,
-    /// 64 char
-    #[prost(string, optional, tag = "5")]
-    pub display_name: ::core::option::Option<::prost::alloc::string::String>,
-    #[prost(int32, optional, tag = "6")]
-    pub badges: ::core::option::Option<i32>,
-    /// 510 char
-    #[prost(string, optional, tag = "7")]
-    pub status_text: ::core::option::Option<::prost::alloc::string::String>,
-    /// 32 char
-    #[prost(enumeration = "UserStatus", optional, tag = "8")]
-    pub status_presence: ::core::option::Option<i32>,
-    /// text
-    #[prost(string, optional, tag = "9")]
-    pub profile_content: ::core::option::Option<::prost::alloc::string::String>,
-    /// ulid (26 chars) Reference to files collection
-    #[prost(string, optional, tag = "10")]
-    pub profile_background_id: ::core::option::Option<::prost::alloc::string::String>,
-    #[prost(bool, tag = "11")]
-    pub privileged: bool,
-    #[prost(int64, optional, tag = "12")]
-    pub suspended_until: ::core::option::Option<i64>,
-    /// unix timestamp miliseconds
-    #[prost(int64, tag = "13")]
-    pub created_at: i64,
-    /// unix timestamp miliseconds
-    #[prost(int64, tag = "14")]
-    pub updated_at: i64,
-    #[prost(bool, tag = "15")]
-    pub verified: bool,
-    #[prost(message, optional, tag = "16")]
-    pub avatar: ::core::option::Option<super::super::shared::v1::File>,
-    #[prost(message, repeated, tag = "17")]
-    pub relations: ::prost::alloc::vec::Vec<UserRelationship>,
-    #[prost(message, optional, tag = "18")]
-    pub bot: ::core::option::Option<Bot>,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UserRelationship {
-    #[prost(string, tag = "1")]
-    pub id: ::prost::alloc::string::String,
-    #[prost(enumeration = "UserRelationshipStatus", tag = "2")]
-    pub status: i32,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
-#[repr(i32)]
-pub enum UserStatus {
-    Online = 0,
-    Idle = 1,
-    Focus = 2,
-    Busy = 3,
-    Invisible = 4,
-}
-impl UserStatus {
-    /// String value of the enum field names used in the ProtoBuf definition.
-    ///
-    /// The values are not transformed in any way and thus are considered stable
-    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Online => "USER_STATUS_ONLINE",
-            Self::Idle => "USER_STATUS_IDLE",
-            Self::Focus => "USER_STATUS_FOCUS",
-            Self::Busy => "USER_STATUS_BUSY",
-            Self::Invisible => "USER_STATUS_INVISIBLE",
-        }
-    }
-    /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "USER_STATUS_ONLINE" => Some(Self::Online),
-            "USER_STATUS_IDLE" => Some(Self::Idle),
-            "USER_STATUS_FOCUS" => Some(Self::Focus),
-            "USER_STATUS_BUSY" => Some(Self::Busy),
-            "USER_STATUS_INVISIBLE" => Some(Self::Invisible),
-            _ => None,
-        }
-    }
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
-#[repr(i32)]
-pub enum UserRelationshipStatus {
-    None = 0,
-    /// Self
-    User = 1,
-    Friend = 2,
-    /// Friend request sent
-    Outgoing = 3,
-    /// Friend request received
-    Incoming = 4,
-    /// You blocked them
-    Blocked = 5,
-    /// They blocked you
-    BlockedOther = 6,
-}
-impl UserRelationshipStatus {
-    /// String value of the enum field names used in the ProtoBuf definition.
-    ///
-    /// The values are not transformed in any way and thus are considered stable
-    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::None => "USER_RELATIONSHIP_STATUS_NONE",
-            Self::User => "USER_RELATIONSHIP_STATUS_USER",
-            Self::Friend => "USER_RELATIONSHIP_STATUS_FRIEND",
-            Self::Outgoing => "USER_RELATIONSHIP_STATUS_OUTGOING",
-            Self::Incoming => "USER_RELATIONSHIP_STATUS_INCOMING",
-            Self::Blocked => "USER_RELATIONSHIP_STATUS_BLOCKED",
-            Self::BlockedOther => "USER_RELATIONSHIP_STATUS_BLOCKED_OTHER",
-        }
-    }
-    /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "USER_RELATIONSHIP_STATUS_NONE" => Some(Self::None),
-            "USER_RELATIONSHIP_STATUS_USER" => Some(Self::User),
-            "USER_RELATIONSHIP_STATUS_FRIEND" => Some(Self::Friend),
-            "USER_RELATIONSHIP_STATUS_OUTGOING" => Some(Self::Outgoing),
-            "USER_RELATIONSHIP_STATUS_INCOMING" => Some(Self::Incoming),
-            "USER_RELATIONSHIP_STATUS_BLOCKED" => Some(Self::Blocked),
-            "USER_RELATIONSHIP_STATUS_BLOCKED_OTHER" => Some(Self::BlockedOther),
-            _ => None,
-        }
-    }
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct ApiUser {
-    /// ulid
-    #[prost(string, tag = "1")]
-    pub id: ::prost::alloc::string::String,
-    /// 64 char
-    #[prost(string, tag = "2")]
-    pub username: ::prost::alloc::string::String,
-    /// 255 char
-    #[prost(string, tag = "3")]
-    pub email: ::prost::alloc::string::String,
-    /// User's relationship with another user (or themselves)
-    /// options: "None" | "User" | "Friend" | "Outgoing" | "Incoming" | "Blocked" | "BlockedOther";
-    #[prost(string, tag = "4")]
-    pub relationship: ::prost::alloc::string::String,
-    /// 64 char
-    #[prost(string, optional, tag = "5")]
-    pub display_name: ::core::option::Option<::prost::alloc::string::String>,
-    #[prost(int32, optional, tag = "6")]
-    pub badges: ::core::option::Option<i32>,
-    /// 510 char
-    #[prost(string, optional, tag = "7")]
-    pub status_text: ::core::option::Option<::prost::alloc::string::String>,
-    /// 32 char
-    #[prost(enumeration = "UserStatus", optional, tag = "8")]
-    pub status_presence: ::core::option::Option<i32>,
-    /// text
-    #[prost(string, optional, tag = "9")]
-    pub profile_content: ::core::option::Option<::prost::alloc::string::String>,
-    /// ulid (26 chars) Reference to files collection
-    #[prost(string, optional, tag = "10")]
-    pub profile_background_id: ::core::option::Option<::prost::alloc::string::String>,
-    #[prost(bool, tag = "11")]
-    pub privileged: bool,
-    #[prost(int64, optional, tag = "12")]
-    pub suspended_until: ::core::option::Option<i64>,
-    /// unix timestamp miliseconds
-    #[prost(int64, tag = "13")]
-    pub created_at: i64,
-    /// unix timestamp miliseconds
-    #[prost(int64, tag = "14")]
-    pub updated_at: i64,
-    #[prost(bool, tag = "15")]
-    pub verified: bool,
-    #[prost(message, optional, tag = "16")]
-    pub avatar: ::core::option::Option<super::super::shared::v1::File>,
-    #[prost(message, repeated, tag = "17")]
-    pub relations: ::prost::alloc::vec::Vec<UserRelationship>,
-    #[prost(message, optional, tag = "18")]
-    pub bot: ::core::option::Option<Bot>,
-    #[prost(bool, optional, tag = "19")]
-    pub online: ::core::option::Option<bool>,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersCreateRequest {
-    #[prost(string, tag = "1")]
-    pub email: ::prost::alloc::string::String,
-    #[prost(string, tag = "2")]
-    pub password: ::prost::alloc::string::String,
-    #[prost(string, tag = "3")]
-    pub username: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersCreateResponse {
-    #[prost(oneof = "users_create_response::Response", tags = "1, 2")]
-    pub response: ::core::option::Option<users_create_response::Response>,
-}
-/// Nested message and enum types in `UsersCreateResponse`.
-pub mod users_create_response {
-    #[derive(serde::Serialize, serde::Deserialize)]
-    #[derive(Clone, PartialEq, ::prost::Oneof)]
-    pub enum Response {
-        #[prost(message, tag = "1")]
-        Data(super::UsersCreateResponseData),
-        #[prost(message, tag = "2")]
-        Error(super::super::super::shared::v1::AppError),
-    }
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersCreateResponseData {
-    #[prost(string, tag = "1")]
-    pub message: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersLoginRequest {
-    #[prost(string, tag = "1")]
-    pub email: ::prost::alloc::string::String,
-    #[prost(string, tag = "2")]
-    pub password: ::prost::alloc::string::String,
-    #[prost(string, tag = "3")]
-    pub mfa: ::prost::alloc::string::String,
-    #[prost(string, tag = "4")]
-    pub login_challenge: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersLoginResponse {
-    #[prost(oneof = "users_login_response::Response", tags = "1, 2")]
-    pub response: ::core::option::Option<users_login_response::Response>,
-}
-/// Nested message and enum types in `UsersLoginResponse`.
-pub mod users_login_response {
-    #[derive(serde::Serialize, serde::Deserialize)]
-    #[derive(Clone, PartialEq, ::prost::Oneof)]
-    pub enum Response {
-        #[prost(message, tag = "1")]
-        Data(super::UsersLoginResponseData),
-        #[prost(message, tag = "2")]
-        Error(super::super::super::shared::v1::AppError),
-    }
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersLoginResponseData {
-    #[prost(string, tag = "1")]
-    pub redirect_to: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersEmailConfirmationRequest {
-    #[prost(string, tag = "1")]
-    pub token: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersEmailConfirmationResponse {
-    #[prost(oneof = "users_email_confirmation_response::Response", tags = "1, 2")]
-    pub response: ::core::option::Option<users_email_confirmation_response::Response>,
-}
-/// Nested message and enum types in `UsersEmailConfirmationResponse`.
-pub mod users_email_confirmation_response {
-    #[derive(serde::Serialize, serde::Deserialize)]
-    #[derive(Clone, PartialEq, ::prost::Oneof)]
-    pub enum Response {
-        #[prost(message, tag = "1")]
-        Data(super::UsersEmailConfirmationResponseData),
-        #[prost(message, tag = "2")]
-        Error(super::super::super::shared::v1::AppError),
-    }
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersEmailConfirmationResponseData {
-    #[prost(string, tag = "1")]
-    pub message: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersForgotPasswordRequest {
-    #[prost(string, tag = "1")]
-    pub email: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersForgotPasswordResponse {
-    #[prost(oneof = "users_forgot_password_response::Response", tags = "1, 2")]
-    pub response: ::core::option::Option<users_forgot_password_response::Response>,
-}
-/// Nested message and enum types in `UsersForgotPasswordResponse`.
-pub mod users_forgot_password_response {
-    #[derive(serde::Serialize, serde::Deserialize)]
-    #[derive(Clone, PartialEq, ::prost::Oneof)]
-    pub enum Response {
-        #[prost(message, tag = "1")]
-        Data(super::UsersForgotPasswordResponseData),
-        #[prost(message, tag = "2")]
-        Error(super::super::super::shared::v1::AppError),
-    }
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersForgotPasswordResponseData {
-    #[prost(string, tag = "1")]
-    pub message: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersResetPasswordRequest {
-    #[prost(string, tag = "1")]
-    pub token: ::prost::alloc::string::String,
-    #[prost(string, tag = "2")]
-    pub password: ::prost::alloc::string::String,
-    #[prost(string, tag = "3")]
-    pub password_confirmation: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersResetPasswordResponse {
-    #[prost(oneof = "users_reset_password_response::Response", tags = "1, 2")]
-    pub response: ::core::option::Option<users_reset_password_response::Response>,
-}
-/// Nested message and enum types in `UsersResetPasswordResponse`.
-pub mod users_reset_password_response {
-    #[derive(serde::Serialize, serde::Deserialize)]
-    #[derive(Clone, PartialEq, ::prost::Oneof)]
-    pub enum Response {
-        #[prost(message, tag = "1")]
-        Data(super::UsersResetPasswordResponseData),
-        #[prost(message, tag = "2")]
-        Error(super::super::super::shared::v1::AppError),
-    }
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct UsersResetPasswordResponseData {
-    #[prost(string, tag = "1")]
-    pub message: ::prost::alloc::string::String,
-}
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
-#[repr(i32)]
-pub enum UserFlag {
-    Unspecified = 0,
-    SuspendedUntil = 1,
-    Deleted = 2,
-    Banned = 4,
-    Spam = 8,
-}
-impl UserFlag {
-    /// String value of the enum field names used in the ProtoBuf definition.
-    ///
-    /// The values are not transformed in any way and thus are considered stable
-    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Unspecified => "USER_FLAG_UNSPECIFIED",
-            Self::SuspendedUntil => "USER_FLAG_SUSPENDED_UNTIL",
-            Self::Deleted => "USER_FLAG_DELETED",
-            Self::Banned => "USER_FLAG_BANNED",
-            Self::Spam => "USER_FLAG_SPAM",
-        }
-    }
-    /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "USER_FLAG_UNSPECIFIED" => Some(Self::Unspecified),
-            "USER_FLAG_SUSPENDED_UNTIL" => Some(Self::SuspendedUntil),
-            "USER_FLAG_DELETED" => Some(Self::Deleted),
-            "USER_FLAG_BANNED" => Some(Self::Banned),
-            "USER_FLAG_SPAM" => Some(Self::Spam),
-            _ => None,
-        }
-    }
 }
 /// *  What this message should reply to and how
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -2051,6 +2082,32 @@ pub mod chaty_service_client {
                 .insert(GrpcMethod::new("service.v1.ChatyService", "GroupsList"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn groups_recipients_get(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GroupsRecipientsGetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GroupsRecipientsGetResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/service.v1.ChatyService/GroupsRecipientsGet",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("service.v1.ChatyService", "GroupsRecipientsGet"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn search_usernames(
             &mut self,
             request: impl tonic::IntoRequest<super::SearchUsernamesRequest>,
@@ -2240,6 +2297,13 @@ pub mod chaty_service_server {
             request: tonic::Request<super::GroupsListRequest>,
         ) -> std::result::Result<
             tonic::Response<super::GroupsListResponse>,
+            tonic::Status,
+        >;
+        async fn groups_recipients_get(
+            &self,
+            request: tonic::Request<super::GroupsRecipientsGetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GroupsRecipientsGetResponse>,
             tonic::Status,
         >;
         async fn search_usernames(
@@ -2705,6 +2769,52 @@ pub mod chaty_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GroupsListSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/service.v1.ChatyService/GroupsRecipientsGet" => {
+                    #[allow(non_camel_case_types)]
+                    struct GroupsRecipientsGetSvc<T: ChatyService>(pub Arc<T>);
+                    impl<
+                        T: ChatyService,
+                    > tonic::server::UnaryService<super::GroupsRecipientsGetRequest>
+                    for GroupsRecipientsGetSvc<T> {
+                        type Response = super::GroupsRecipientsGetResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GroupsRecipientsGetRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as ChatyService>::groups_recipients_get(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GroupsRecipientsGetSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

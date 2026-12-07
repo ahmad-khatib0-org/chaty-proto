@@ -18,7 +18,14 @@ import {
   type UntypedServiceImplementation,
 } from "@grpc/grpc-js";
 import { ChannelsGetRequest, ChannelsGetResponse } from "./channels.js";
-import { GroupsCreateRequest, GroupsCreateResponse, GroupsListRequest, GroupsListResponse } from "./groups.js";
+import {
+  GroupsCreateRequest,
+  GroupsCreateResponse,
+  GroupsListRequest,
+  GroupsListResponse,
+  GroupsRecipientsGetRequest,
+  GroupsRecipientsGetResponse,
+} from "./groups.js";
 import { MessagesGetRequest, MessagesGetResponse } from "./messages.js";
 import {
   SearchMessageRequest,
@@ -125,6 +132,17 @@ export const ChatyServiceService = {
     responseSerialize: (value: GroupsListResponse): Buffer => Buffer.from(GroupsListResponse.encode(value).finish()),
     responseDeserialize: (value: Buffer): GroupsListResponse => GroupsListResponse.decode(value),
   },
+  groupsRecipientsGet: {
+    path: "/service.v1.ChatyService/GroupsRecipientsGet",
+    requestStream: false,
+    responseStream: false,
+    requestSerialize: (value: GroupsRecipientsGetRequest): Buffer =>
+      Buffer.from(GroupsRecipientsGetRequest.encode(value).finish()),
+    requestDeserialize: (value: Buffer): GroupsRecipientsGetRequest => GroupsRecipientsGetRequest.decode(value),
+    responseSerialize: (value: GroupsRecipientsGetResponse): Buffer =>
+      Buffer.from(GroupsRecipientsGetResponse.encode(value).finish()),
+    responseDeserialize: (value: Buffer): GroupsRecipientsGetResponse => GroupsRecipientsGetResponse.decode(value),
+  },
   searchUsernames: {
     path: "/service.v1.ChatyService/SearchUsernames",
     requestStream: false,
@@ -187,6 +205,7 @@ export interface ChatyServiceServer extends UntypedServiceImplementation {
   channelsGet: handleUnaryCall<ChannelsGetRequest, ChannelsGetResponse>;
   groupsCreate: handleUnaryCall<GroupsCreateRequest, GroupsCreateResponse>;
   groupsList: handleUnaryCall<GroupsListRequest, GroupsListResponse>;
+  groupsRecipientsGet: handleUnaryCall<GroupsRecipientsGetRequest, GroupsRecipientsGetResponse>;
   searchUsernames: handleUnaryCall<SearchUsernamesRequest, SearchUsernamesResponse>;
   searchMessage: handleUnaryCall<SearchMessageRequest, SearchMessageResponse>;
   messagesGet: handleUnaryCall<MessagesGetRequest, MessagesGetResponse>;
@@ -314,6 +333,21 @@ export interface ChatyServiceClient extends Client {
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: GroupsListResponse) => void,
+  ): ClientUnaryCall;
+  groupsRecipientsGet(
+    request: GroupsRecipientsGetRequest,
+    callback: (error: ServiceError | null, response: GroupsRecipientsGetResponse) => void,
+  ): ClientUnaryCall;
+  groupsRecipientsGet(
+    request: GroupsRecipientsGetRequest,
+    metadata: Metadata,
+    callback: (error: ServiceError | null, response: GroupsRecipientsGetResponse) => void,
+  ): ClientUnaryCall;
+  groupsRecipientsGet(
+    request: GroupsRecipientsGetRequest,
+    metadata: Metadata,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: GroupsRecipientsGetResponse) => void,
   ): ClientUnaryCall;
   searchUsernames(
     request: SearchUsernamesRequest,

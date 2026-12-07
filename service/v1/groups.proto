@@ -3,6 +3,7 @@ syntax = "proto3";
 package service.v1;
 
 import "service/v1/channels_db.proto";
+import "service/v1/users.proto";
 import "shared/v1/error.proto";
 import "shared/v1/pagination.proto";
 
@@ -44,4 +45,21 @@ message GroupsListItem {
   string id = 1; // channel id
   service.v1.ChannelGroup group = 2;
   int64 created_at = 3;
+}
+
+// Getting the recipients of a group channel
+message GroupsRecipientsGetRequest {
+  // channel id (the group id) to fetch recipients for
+  string channel_id = 1;
+}
+
+message GroupsRecipientsGetResponse {
+  oneof response {
+    GroupsRecipientsGetResponseData data = 1;
+    shared.v1.AppError error = 2;
+  }
+}
+
+message GroupsRecipientsGetResponseData {
+  repeated service.v1.APIUser users = 1;
 }

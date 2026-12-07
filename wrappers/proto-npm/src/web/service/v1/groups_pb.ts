@@ -6,6 +6,8 @@ import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import type { ChannelGroup } from "./channels_db_pb.js";
 import { file_service_v1_channels_db } from "./channels_db_pb.js";
+import type { APIUser } from "./users_pb.js";
+import { file_service_v1_users } from "./users_pb.js";
 import type { AppError } from "../../shared/v1/error_pb.js";
 import { file_shared_v1_error } from "../../shared/v1/error_pb.js";
 import type { PaginationRequest, PaginationResponse } from "../../shared/v1/pagination_pb.js";
@@ -16,7 +18,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file service/v1/groups.proto.
  */
 export const file_service_v1_groups: GenFile = /*@__PURE__*/
-  fileDesc("ChdzZXJ2aWNlL3YxL2dyb3Vwcy5wcm90bxIKc2VydmljZS52MSJ9ChNHcm91cHNDcmVhdGVSZXF1ZXN0EgwKBG5hbWUYASABKAkSGAoLZGVzY3JpcHRpb24YAiABKAlIAIgBARISCgpyZWNpcGllbnRzGAMgAygJEhEKBG5zZncYBCABKAhIAYgBAUIOCgxfZGVzY3JpcHRpb25CBwoFX25zZncifgoUR3JvdXBzQ3JlYXRlUmVzcG9uc2USNAoEZGF0YRgBIAEoCzIkLnNlcnZpY2UudjEuR3JvdXBzQ3JlYXRlUmVzcG9uc2VEYXRhSAASJAoFZXJyb3IYAiABKAsyEy5zaGFyZWQudjEuQXBwRXJyb3JIAEIKCghyZXNwb25zZSIrChhHcm91cHNDcmVhdGVSZXNwb25zZURhdGESDwoHbWVzc2FnZRgBIAEoCSJFChFHcm91cHNMaXN0UmVxdWVzdBIwCgpwYWdpbmF0aW9uGAEgASgLMhwuc2hhcmVkLnYxLlBhZ2luYXRpb25SZXF1ZXN0InoKEkdyb3Vwc0xpc3RSZXNwb25zZRIyCgRkYXRhGAEgASgLMiIuc2VydmljZS52MS5Hcm91cHNMaXN0UmVzcG9uc2VEYXRhSAASJAoFZXJyb3IYAiABKAsyEy5zaGFyZWQudjEuQXBwRXJyb3JIAEIKCghyZXNwb25zZSJ3ChZHcm91cHNMaXN0UmVzcG9uc2VEYXRhEioKBmdyb3VwcxgBIAMoCzIaLnNlcnZpY2UudjEuR3JvdXBzTGlzdEl0ZW0SMQoKcGFnaW5hdGlvbhgCIAEoCzIdLnNoYXJlZC52MS5QYWdpbmF0aW9uUmVzcG9uc2UiWQoOR3JvdXBzTGlzdEl0ZW0SCgoCaWQYASABKAkSJwoFZ3JvdXAYAiABKAsyGC5zZXJ2aWNlLnYxLkNoYW5uZWxHcm91cBISCgpjcmVhdGVkX2F0GAMgASgDYgZwcm90bzM", [file_service_v1_channels_db, file_shared_v1_error, file_shared_v1_pagination]);
+  fileDesc("ChdzZXJ2aWNlL3YxL2dyb3Vwcy5wcm90bxIKc2VydmljZS52MSJ9ChNHcm91cHNDcmVhdGVSZXF1ZXN0EgwKBG5hbWUYASABKAkSGAoLZGVzY3JpcHRpb24YAiABKAlIAIgBARISCgpyZWNpcGllbnRzGAMgAygJEhEKBG5zZncYBCABKAhIAYgBAUIOCgxfZGVzY3JpcHRpb25CBwoFX25zZncifgoUR3JvdXBzQ3JlYXRlUmVzcG9uc2USNAoEZGF0YRgBIAEoCzIkLnNlcnZpY2UudjEuR3JvdXBzQ3JlYXRlUmVzcG9uc2VEYXRhSAASJAoFZXJyb3IYAiABKAsyEy5zaGFyZWQudjEuQXBwRXJyb3JIAEIKCghyZXNwb25zZSIrChhHcm91cHNDcmVhdGVSZXNwb25zZURhdGESDwoHbWVzc2FnZRgBIAEoCSJFChFHcm91cHNMaXN0UmVxdWVzdBIwCgpwYWdpbmF0aW9uGAEgASgLMhwuc2hhcmVkLnYxLlBhZ2luYXRpb25SZXF1ZXN0InoKEkdyb3Vwc0xpc3RSZXNwb25zZRIyCgRkYXRhGAEgASgLMiIuc2VydmljZS52MS5Hcm91cHNMaXN0UmVzcG9uc2VEYXRhSAASJAoFZXJyb3IYAiABKAsyEy5zaGFyZWQudjEuQXBwRXJyb3JIAEIKCghyZXNwb25zZSJ3ChZHcm91cHNMaXN0UmVzcG9uc2VEYXRhEioKBmdyb3VwcxgBIAMoCzIaLnNlcnZpY2UudjEuR3JvdXBzTGlzdEl0ZW0SMQoKcGFnaW5hdGlvbhgCIAEoCzIdLnNoYXJlZC52MS5QYWdpbmF0aW9uUmVzcG9uc2UiWQoOR3JvdXBzTGlzdEl0ZW0SCgoCaWQYASABKAkSJwoFZ3JvdXAYAiABKAsyGC5zZXJ2aWNlLnYxLkNoYW5uZWxHcm91cBISCgpjcmVhdGVkX2F0GAMgASgDIjAKGkdyb3Vwc1JlY2lwaWVudHNHZXRSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkijAEKG0dyb3Vwc1JlY2lwaWVudHNHZXRSZXNwb25zZRI7CgRkYXRhGAEgASgLMisuc2VydmljZS52MS5Hcm91cHNSZWNpcGllbnRzR2V0UmVzcG9uc2VEYXRhSAASJAoFZXJyb3IYAiABKAsyEy5zaGFyZWQudjEuQXBwRXJyb3JIAEIKCghyZXNwb25zZSJFCh9Hcm91cHNSZWNpcGllbnRzR2V0UmVzcG9uc2VEYXRhEiIKBXVzZXJzGAEgAygLMhMuc2VydmljZS52MS5BUElVc2VyYgZwcm90bzM", [file_service_v1_channels_db, file_service_v1_users, file_shared_v1_error, file_shared_v1_pagination]);
 
 /**
  * @generated from message service.v1.GroupsCreateRequest
@@ -192,4 +194,71 @@ export type GroupsListItem = Message<"service.v1.GroupsListItem"> & {
  */
 export const GroupsListItemSchema: GenMessage<GroupsListItem> = /*@__PURE__*/
   messageDesc(file_service_v1_groups, 6);
+
+/**
+ * Getting the recipients of a group channel
+ *
+ * @generated from message service.v1.GroupsRecipientsGetRequest
+ */
+export type GroupsRecipientsGetRequest = Message<"service.v1.GroupsRecipientsGetRequest"> & {
+  /**
+   * channel id (the group id) to fetch recipients for
+   *
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+};
+
+/**
+ * Describes the message service.v1.GroupsRecipientsGetRequest.
+ * Use `create(GroupsRecipientsGetRequestSchema)` to create a new message.
+ */
+export const GroupsRecipientsGetRequestSchema: GenMessage<GroupsRecipientsGetRequest> = /*@__PURE__*/
+  messageDesc(file_service_v1_groups, 7);
+
+/**
+ * @generated from message service.v1.GroupsRecipientsGetResponse
+ */
+export type GroupsRecipientsGetResponse = Message<"service.v1.GroupsRecipientsGetResponse"> & {
+  /**
+   * @generated from oneof service.v1.GroupsRecipientsGetResponse.response
+   */
+  response: {
+    /**
+     * @generated from field: service.v1.GroupsRecipientsGetResponseData data = 1;
+     */
+    value: GroupsRecipientsGetResponseData;
+    case: "data";
+  } | {
+    /**
+     * @generated from field: shared.v1.AppError error = 2;
+     */
+    value: AppError;
+    case: "error";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message service.v1.GroupsRecipientsGetResponse.
+ * Use `create(GroupsRecipientsGetResponseSchema)` to create a new message.
+ */
+export const GroupsRecipientsGetResponseSchema: GenMessage<GroupsRecipientsGetResponse> = /*@__PURE__*/
+  messageDesc(file_service_v1_groups, 8);
+
+/**
+ * @generated from message service.v1.GroupsRecipientsGetResponseData
+ */
+export type GroupsRecipientsGetResponseData = Message<"service.v1.GroupsRecipientsGetResponseData"> & {
+  /**
+   * @generated from field: repeated service.v1.APIUser users = 1;
+   */
+  users: APIUser[];
+};
+
+/**
+ * Describes the message service.v1.GroupsRecipientsGetResponseData.
+ * Use `create(GroupsRecipientsGetResponseDataSchema)` to create a new message.
+ */
+export const GroupsRecipientsGetResponseDataSchema: GenMessage<GroupsRecipientsGetResponseData> = /*@__PURE__*/
+  messageDesc(file_service_v1_groups, 9);
 

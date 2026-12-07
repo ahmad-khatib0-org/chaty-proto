@@ -7,7 +7,14 @@
 /* eslint-disable */
 import { BinaryReader } from "@bufbuild/protobuf/wire";
 import { ChannelsGetRequest, ChannelsGetResponse } from "./channels";
-import { GroupsCreateRequest, GroupsCreateResponse, GroupsListRequest, GroupsListResponse } from "./groups";
+import {
+  GroupsCreateRequest,
+  GroupsCreateResponse,
+  GroupsListRequest,
+  GroupsListResponse,
+  GroupsRecipientsGetRequest,
+  GroupsRecipientsGetResponse,
+} from "./groups";
 import { MessagesGetRequest, MessagesGetResponse } from "./messages";
 import { SearchMessageRequest, SearchMessageResponse, SearchUsernamesRequest, SearchUsernamesResponse } from "./search";
 import { ServerMembersGetRequest, ServerMembersGetResponse } from "./server_members";
@@ -36,6 +43,7 @@ export interface ChatyService {
   ChannelsGet(request: ChannelsGetRequest): Promise<ChannelsGetResponse>;
   GroupsCreate(request: GroupsCreateRequest): Promise<GroupsCreateResponse>;
   GroupsList(request: GroupsListRequest): Promise<GroupsListResponse>;
+  GroupsRecipientsGet(request: GroupsRecipientsGetRequest): Promise<GroupsRecipientsGetResponse>;
   SearchUsernames(request: SearchUsernamesRequest): Promise<SearchUsernamesResponse>;
   SearchMessage(request: SearchMessageRequest): Promise<SearchMessageResponse>;
   MessagesGet(request: MessagesGetRequest): Promise<MessagesGetResponse>;
@@ -58,6 +66,7 @@ export class ChatyServiceClientImpl implements ChatyService {
     this.ChannelsGet = this.ChannelsGet.bind(this);
     this.GroupsCreate = this.GroupsCreate.bind(this);
     this.GroupsList = this.GroupsList.bind(this);
+    this.GroupsRecipientsGet = this.GroupsRecipientsGet.bind(this);
     this.SearchUsernames = this.SearchUsernames.bind(this);
     this.SearchMessage = this.SearchMessage.bind(this);
     this.MessagesGet = this.MessagesGet.bind(this);
@@ -110,6 +119,12 @@ export class ChatyServiceClientImpl implements ChatyService {
     const data = GroupsListRequest.encode(request).finish();
     const promise = this.rpc.request(this.service, "GroupsList", data);
     return promise.then((data) => GroupsListResponse.decode(new BinaryReader(data)));
+  }
+
+  GroupsRecipientsGet(request: GroupsRecipientsGetRequest): Promise<GroupsRecipientsGetResponse> {
+    const data = GroupsRecipientsGetRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "GroupsRecipientsGet", data);
+    return promise.then((data) => GroupsRecipientsGetResponse.decode(new BinaryReader(data)));
   }
 
   SearchUsernames(request: SearchUsernamesRequest): Promise<SearchUsernamesResponse> {

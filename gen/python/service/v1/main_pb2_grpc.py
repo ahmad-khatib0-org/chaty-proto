@@ -80,6 +80,11 @@ class ChatyServiceStub(object):
                 request_serializer=service_dot_v1_dot_groups__pb2.GroupsListRequest.SerializeToString,
                 response_deserializer=service_dot_v1_dot_groups__pb2.GroupsListResponse.FromString,
                 _registered_method=True)
+        self.GroupsRecipientsGet = channel.unary_unary(
+                '/service.v1.ChatyService/GroupsRecipientsGet',
+                request_serializer=service_dot_v1_dot_groups__pb2.GroupsRecipientsGetRequest.SerializeToString,
+                response_deserializer=service_dot_v1_dot_groups__pb2.GroupsRecipientsGetResponse.FromString,
+                _registered_method=True)
         self.SearchUsernames = channel.unary_unary(
                 '/service.v1.ChatyService/SearchUsernames',
                 request_serializer=service_dot_v1_dot_search__pb2.SearchUsernamesRequest.SerializeToString,
@@ -158,6 +163,12 @@ class ChatyServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GroupsRecipientsGet(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def SearchUsernames(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -230,6 +241,11 @@ def add_ChatyServiceServicer_to_server(servicer, server):
                     servicer.GroupsList,
                     request_deserializer=service_dot_v1_dot_groups__pb2.GroupsListRequest.FromString,
                     response_serializer=service_dot_v1_dot_groups__pb2.GroupsListResponse.SerializeToString,
+            ),
+            'GroupsRecipientsGet': grpc.unary_unary_rpc_method_handler(
+                    servicer.GroupsRecipientsGet,
+                    request_deserializer=service_dot_v1_dot_groups__pb2.GroupsRecipientsGetRequest.FromString,
+                    response_serializer=service_dot_v1_dot_groups__pb2.GroupsRecipientsGetResponse.SerializeToString,
             ),
             'SearchUsernames': grpc.unary_unary_rpc_method_handler(
                     servicer.SearchUsernames,
@@ -473,6 +489,33 @@ class ChatyService(object):
             '/service.v1.ChatyService/GroupsList',
             service_dot_v1_dot_groups__pb2.GroupsListRequest.SerializeToString,
             service_dot_v1_dot_groups__pb2.GroupsListResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GroupsRecipientsGet(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/service.v1.ChatyService/GroupsRecipientsGet',
+            service_dot_v1_dot_groups__pb2.GroupsRecipientsGetRequest.SerializeToString,
+            service_dot_v1_dot_groups__pb2.GroupsRecipientsGetResponse.FromString,
             options,
             channel_credentials,
             insecure,

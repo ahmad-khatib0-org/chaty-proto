@@ -9,6 +9,7 @@ import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { AppError } from "../../shared/v1/error";
 import { PaginationRequest, PaginationResponse } from "../../shared/v1/pagination";
 import { ChannelGroup } from "./channels_db";
+import { APIUser } from "./users";
 
 export const protobufPackage = "service.v1";
 
@@ -47,6 +48,21 @@ export interface GroupsListItem {
   id: string;
   group?: ChannelGroup | undefined;
   createdAt: bigint;
+}
+
+/** Getting the recipients of a group channel */
+export interface GroupsRecipientsGetRequest {
+  /** channel id (the group id) to fetch recipients for */
+  channelId: string;
+}
+
+export interface GroupsRecipientsGetResponse {
+  data?: GroupsRecipientsGetResponseData | undefined;
+  error?: AppError | undefined;
+}
+
+export interface GroupsRecipientsGetResponseData {
+  users: APIUser[];
 }
 
 function createBaseGroupsCreateRequest(): GroupsCreateRequest {
@@ -608,6 +624,204 @@ export const GroupsListItem: MessageFns<GroupsListItem> = {
       ? ChannelGroup.fromPartial(object.group)
       : undefined;
     message.createdAt = object.createdAt ?? 0n;
+    return message;
+  },
+};
+
+function createBaseGroupsRecipientsGetRequest(): GroupsRecipientsGetRequest {
+  return { channelId: "" };
+}
+
+export const GroupsRecipientsGetRequest: MessageFns<GroupsRecipientsGetRequest> = {
+  encode(message: GroupsRecipientsGetRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.channelId !== "") {
+      writer.uint32(10).string(message.channelId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupsRecipientsGetRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupsRecipientsGetRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.channelId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GroupsRecipientsGetRequest {
+    return { channelId: isSet(object.channelId) ? globalThis.String(object.channelId) : "" };
+  },
+
+  toJSON(message: GroupsRecipientsGetRequest): unknown {
+    const obj: any = {};
+    if (message.channelId !== "") {
+      obj.channelId = message.channelId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GroupsRecipientsGetRequest>, I>>(base?: I): GroupsRecipientsGetRequest {
+    return GroupsRecipientsGetRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GroupsRecipientsGetRequest>, I>>(object: I): GroupsRecipientsGetRequest {
+    const message = createBaseGroupsRecipientsGetRequest();
+    message.channelId = object.channelId ?? "";
+    return message;
+  },
+};
+
+function createBaseGroupsRecipientsGetResponse(): GroupsRecipientsGetResponse {
+  return { data: undefined, error: undefined };
+}
+
+export const GroupsRecipientsGetResponse: MessageFns<GroupsRecipientsGetResponse> = {
+  encode(message: GroupsRecipientsGetResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.data !== undefined) {
+      GroupsRecipientsGetResponseData.encode(message.data, writer.uint32(10).fork()).join();
+    }
+    if (message.error !== undefined) {
+      AppError.encode(message.error, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupsRecipientsGetResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupsRecipientsGetResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.data = GroupsRecipientsGetResponseData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.error = AppError.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GroupsRecipientsGetResponse {
+    return {
+      data: isSet(object.data) ? GroupsRecipientsGetResponseData.fromJSON(object.data) : undefined,
+      error: isSet(object.error) ? AppError.fromJSON(object.error) : undefined,
+    };
+  },
+
+  toJSON(message: GroupsRecipientsGetResponse): unknown {
+    const obj: any = {};
+    if (message.data !== undefined) {
+      obj.data = GroupsRecipientsGetResponseData.toJSON(message.data);
+    }
+    if (message.error !== undefined) {
+      obj.error = AppError.toJSON(message.error);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GroupsRecipientsGetResponse>, I>>(base?: I): GroupsRecipientsGetResponse {
+    return GroupsRecipientsGetResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GroupsRecipientsGetResponse>, I>>(object: I): GroupsRecipientsGetResponse {
+    const message = createBaseGroupsRecipientsGetResponse();
+    message.data = (object.data !== undefined && object.data !== null)
+      ? GroupsRecipientsGetResponseData.fromPartial(object.data)
+      : undefined;
+    message.error = (object.error !== undefined && object.error !== null)
+      ? AppError.fromPartial(object.error)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseGroupsRecipientsGetResponseData(): GroupsRecipientsGetResponseData {
+  return { users: [] };
+}
+
+export const GroupsRecipientsGetResponseData: MessageFns<GroupsRecipientsGetResponseData> = {
+  encode(message: GroupsRecipientsGetResponseData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.users) {
+      APIUser.encode(v!, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupsRecipientsGetResponseData {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupsRecipientsGetResponseData();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.users.push(APIUser.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GroupsRecipientsGetResponseData {
+    return { users: globalThis.Array.isArray(object?.users) ? object.users.map((e: any) => APIUser.fromJSON(e)) : [] };
+  },
+
+  toJSON(message: GroupsRecipientsGetResponseData): unknown {
+    const obj: any = {};
+    if (message.users?.length) {
+      obj.users = message.users.map((e) => APIUser.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GroupsRecipientsGetResponseData>, I>>(base?: I): GroupsRecipientsGetResponseData {
+    return GroupsRecipientsGetResponseData.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GroupsRecipientsGetResponseData>, I>>(
+    object: I,
+  ): GroupsRecipientsGetResponseData {
+    const message = createBaseGroupsRecipientsGetResponseData();
+    message.users = object.users?.map((e) => APIUser.fromPartial(e)) || [];
     return message;
   },
 };
