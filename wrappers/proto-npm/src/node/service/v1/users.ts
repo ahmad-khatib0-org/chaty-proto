@@ -108,6 +108,7 @@ export interface APIUser {
   relations: UserRelationship[];
   bot?: Bot | undefined;
   online?: boolean | undefined;
+  ratelimitOverrides: string[];
 }
 
 export interface UsersCreateRequest {
@@ -203,6 +204,7 @@ function createBaseAPIUser(): APIUser {
     relations: [],
     bot: undefined,
     online: undefined,
+    ratelimitOverrides: [],
   };
 }
 
@@ -264,6 +266,9 @@ export const APIUser: MessageFns<APIUser> = {
     }
     if (message.online !== undefined) {
       writer.uint32(152).bool(message.online);
+    }
+    for (const v of message.ratelimitOverrides) {
+      writer.uint32(162).string(v!);
     }
     return writer;
   },
@@ -427,6 +432,14 @@ export const APIUser: MessageFns<APIUser> = {
           message.online = reader.bool();
           continue;
         }
+        case 20: {
+          if (tag !== 162) {
+            break;
+          }
+
+          message.ratelimitOverrides.push(reader.string());
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -461,6 +474,9 @@ export const APIUser: MessageFns<APIUser> = {
         : [],
       bot: isSet(object.bot) ? Bot.fromJSON(object.bot) : undefined,
       online: isSet(object.online) ? globalThis.Boolean(object.online) : undefined,
+      ratelimitOverrides: globalThis.Array.isArray(object?.ratelimitOverrides)
+        ? object.ratelimitOverrides.map((e: any) => globalThis.String(e))
+        : [],
     };
   },
 
@@ -523,6 +539,9 @@ export const APIUser: MessageFns<APIUser> = {
     if (message.online !== undefined) {
       obj.online = message.online;
     }
+    if (message.ratelimitOverrides?.length) {
+      obj.ratelimitOverrides = message.ratelimitOverrides;
+    }
     return obj;
   },
 
@@ -552,6 +571,7 @@ export const APIUser: MessageFns<APIUser> = {
     message.relations = object.relations?.map((e) => UserRelationship.fromPartial(e)) || [];
     message.bot = (object.bot !== undefined && object.bot !== null) ? Bot.fromPartial(object.bot) : undefined;
     message.online = object.online ?? undefined;
+    message.ratelimitOverrides = object.ratelimitOverrides?.map((e) => e) || [];
     return message;
   },
 };

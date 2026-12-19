@@ -169,6 +169,7 @@ export interface User {
   avatar?: File | undefined;
   relations: UserRelationship[];
   bot?: Bot | undefined;
+  ratelimitOverrides: string[];
 }
 
 export interface UserRelationship {
@@ -196,6 +197,7 @@ function createBaseUser(): User {
     avatar: undefined,
     relations: [],
     bot: undefined,
+    ratelimitOverrides: [],
   };
 }
 
@@ -254,6 +256,9 @@ export const User: MessageFns<User> = {
     }
     if (message.bot !== undefined) {
       Bot.encode(message.bot, writer.uint32(146).fork()).join();
+    }
+    for (const v of message.ratelimitOverrides) {
+      writer.uint32(154).string(v!);
     }
     return writer;
   },
@@ -409,6 +414,14 @@ export const User: MessageFns<User> = {
           message.bot = Bot.decode(reader, reader.uint32());
           continue;
         }
+        case 19: {
+          if (tag !== 154) {
+            break;
+          }
+
+          message.ratelimitOverrides.push(reader.string());
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -442,6 +455,9 @@ export const User: MessageFns<User> = {
         ? object.relations.map((e: any) => UserRelationship.fromJSON(e))
         : [],
       bot: isSet(object.bot) ? Bot.fromJSON(object.bot) : undefined,
+      ratelimitOverrides: globalThis.Array.isArray(object?.ratelimitOverrides)
+        ? object.ratelimitOverrides.map((e: any) => globalThis.String(e))
+        : [],
     };
   },
 
@@ -501,6 +517,9 @@ export const User: MessageFns<User> = {
     if (message.bot !== undefined) {
       obj.bot = Bot.toJSON(message.bot);
     }
+    if (message.ratelimitOverrides?.length) {
+      obj.ratelimitOverrides = message.ratelimitOverrides;
+    }
     return obj;
   },
 
@@ -529,6 +548,7 @@ export const User: MessageFns<User> = {
       : undefined;
     message.relations = object.relations?.map((e) => UserRelationship.fromPartial(e)) || [];
     message.bot = (object.bot !== undefined && object.bot !== null) ? Bot.fromPartial(object.bot) : undefined;
+    message.ratelimitOverrides = object.ratelimitOverrides?.map((e) => e) || [];
     return message;
   },
 };

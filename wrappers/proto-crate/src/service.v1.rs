@@ -454,6 +454,8 @@ pub struct User {
     pub relations: ::prost::alloc::vec::Vec<UserRelationship>,
     #[prost(message, optional, tag = "18")]
     pub bot: ::core::option::Option<Bot>,
+    #[prost(string, repeated, tag = "19")]
+    pub ratelimit_overrides: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
 }
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -599,6 +601,8 @@ pub struct ApiUser {
     pub bot: ::core::option::Option<Bot>,
     #[prost(bool, optional, tag = "19")]
     pub online: ::core::option::Option<bool>,
+    #[prost(string, repeated, tag = "20")]
+    pub ratelimit_overrides: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
 }
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]

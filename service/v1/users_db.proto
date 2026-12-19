@@ -25,6 +25,7 @@ message User {
   optional shared.v1.File avatar = 16;
   repeated UserRelationship relations = 17;
   optional service.v1.Bot bot = 18;
+  repeated string ratelimit_overrides = 19;
 }
 
 enum UserStatus {
