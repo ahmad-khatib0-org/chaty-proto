@@ -98,41 +98,6 @@ export interface EmbedSendable {
   colour?: string | undefined;
 }
 
-/** Data message for sending */
-export interface MessageIntent {
-  /** @description Unique token to prevent duplicate message sending */
-  nonce?:
-    | string
-    | undefined;
-  /** @description Message content to send */
-  content?:
-    | string
-    | undefined;
-  /** @description Attachments to include in message */
-  attachments: string[];
-  /** @description Messages to reply to */
-  replies: ReplyIntent[];
-  /**
-   * @description Embeds to include in message
-   *
-   * Text embed content contributes to the content length cap
-   */
-  embeds: EmbedSendable[];
-  /** @description Masquerade to apply to this message */
-  masquerade?:
-    | Masquerade
-    | undefined;
-  /** @description Information about how this message should be interacted with */
-  interactions?:
-    | Interactions
-    | undefined;
-  /**
-   * Format: uint32
-   * @description Bitfield of message flags
-   */
-  flags?: number | undefined;
-}
-
 /** Options for querying messages */
 export interface MessagesGetRequest {
   channelId: string;
@@ -174,6 +139,50 @@ export interface MessagesGetResponseData {
   messages: Message[];
   users: APIUser[];
   members: ServerMember[];
+}
+
+/** Data message for sending */
+export interface MessagesCreateRequest {
+  /** @description Unique token to prevent duplicate message sending */
+  nonce?:
+    | string
+    | undefined;
+  /** @description Message content to send */
+  content?:
+    | string
+    | undefined;
+  /** @description Attachments to include in message */
+  attachments: string[];
+  /** @description Messages to reply to */
+  replies: ReplyIntent[];
+  /**
+   * @description Embeds to include in message
+   *
+   * Text embed content contributes to the content length cap
+   */
+  embeds: EmbedSendable[];
+  /** @description Masquerade to apply to this message */
+  masquerade?:
+    | Masquerade
+    | undefined;
+  /** @description Information about how this message should be interacted with */
+  interactions?:
+    | Interactions
+    | undefined;
+  /**
+   * Format: uint32
+   * @description Bitfield of message flags
+   */
+  flags?: number | undefined;
+}
+
+export interface MessagesCreateResponse {
+  data?: MessagesGetResponseData | undefined;
+  error?: AppError | undefined;
+}
+
+export interface MessagesCreateResponseData {
+  messages: Message[];
 }
 
 function createBaseReplyIntent(): ReplyIntent {
@@ -411,193 +420,6 @@ export const EmbedSendable: MessageFns<EmbedSendable> = {
     message.description = object.description ?? undefined;
     message.media = object.media ?? undefined;
     message.colour = object.colour ?? undefined;
-    return message;
-  },
-};
-
-function createBaseMessageIntent(): MessageIntent {
-  return {
-    nonce: undefined,
-    content: undefined,
-    attachments: [],
-    replies: [],
-    embeds: [],
-    masquerade: undefined,
-    interactions: undefined,
-    flags: undefined,
-  };
-}
-
-export const MessageIntent: MessageFns<MessageIntent> = {
-  encode(message: MessageIntent, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.nonce !== undefined) {
-      writer.uint32(10).string(message.nonce);
-    }
-    if (message.content !== undefined) {
-      writer.uint32(18).string(message.content);
-    }
-    for (const v of message.attachments) {
-      writer.uint32(26).string(v!);
-    }
-    for (const v of message.replies) {
-      ReplyIntent.encode(v!, writer.uint32(34).fork()).join();
-    }
-    for (const v of message.embeds) {
-      EmbedSendable.encode(v!, writer.uint32(42).fork()).join();
-    }
-    if (message.masquerade !== undefined) {
-      Masquerade.encode(message.masquerade, writer.uint32(50).fork()).join();
-    }
-    if (message.interactions !== undefined) {
-      Interactions.encode(message.interactions, writer.uint32(58).fork()).join();
-    }
-    if (message.flags !== undefined) {
-      writer.uint32(64).uint32(message.flags);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): MessageIntent {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseMessageIntent();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.nonce = reader.string();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.content = reader.string();
-          continue;
-        }
-        case 3: {
-          if (tag !== 26) {
-            break;
-          }
-
-          message.attachments.push(reader.string());
-          continue;
-        }
-        case 4: {
-          if (tag !== 34) {
-            break;
-          }
-
-          message.replies.push(ReplyIntent.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 5: {
-          if (tag !== 42) {
-            break;
-          }
-
-          message.embeds.push(EmbedSendable.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 6: {
-          if (tag !== 50) {
-            break;
-          }
-
-          message.masquerade = Masquerade.decode(reader, reader.uint32());
-          continue;
-        }
-        case 7: {
-          if (tag !== 58) {
-            break;
-          }
-
-          message.interactions = Interactions.decode(reader, reader.uint32());
-          continue;
-        }
-        case 8: {
-          if (tag !== 64) {
-            break;
-          }
-
-          message.flags = reader.uint32();
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-
-  fromJSON(object: any): MessageIntent {
-    return {
-      nonce: isSet(object.nonce) ? globalThis.String(object.nonce) : undefined,
-      content: isSet(object.content) ? globalThis.String(object.content) : undefined,
-      attachments: globalThis.Array.isArray(object?.attachments)
-        ? object.attachments.map((e: any) => globalThis.String(e))
-        : [],
-      replies: globalThis.Array.isArray(object?.replies) ? object.replies.map((e: any) => ReplyIntent.fromJSON(e)) : [],
-      embeds: globalThis.Array.isArray(object?.embeds) ? object.embeds.map((e: any) => EmbedSendable.fromJSON(e)) : [],
-      masquerade: isSet(object.masquerade) ? Masquerade.fromJSON(object.masquerade) : undefined,
-      interactions: isSet(object.interactions) ? Interactions.fromJSON(object.interactions) : undefined,
-      flags: isSet(object.flags) ? globalThis.Number(object.flags) : undefined,
-    };
-  },
-
-  toJSON(message: MessageIntent): unknown {
-    const obj: any = {};
-    if (message.nonce !== undefined) {
-      obj.nonce = message.nonce;
-    }
-    if (message.content !== undefined) {
-      obj.content = message.content;
-    }
-    if (message.attachments?.length) {
-      obj.attachments = message.attachments;
-    }
-    if (message.replies?.length) {
-      obj.replies = message.replies.map((e) => ReplyIntent.toJSON(e));
-    }
-    if (message.embeds?.length) {
-      obj.embeds = message.embeds.map((e) => EmbedSendable.toJSON(e));
-    }
-    if (message.masquerade !== undefined) {
-      obj.masquerade = Masquerade.toJSON(message.masquerade);
-    }
-    if (message.interactions !== undefined) {
-      obj.interactions = Interactions.toJSON(message.interactions);
-    }
-    if (message.flags !== undefined) {
-      obj.flags = Math.round(message.flags);
-    }
-    return obj;
-  },
-
-  create<I extends Exact<DeepPartial<MessageIntent>, I>>(base?: I): MessageIntent {
-    return MessageIntent.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<MessageIntent>, I>>(object: I): MessageIntent {
-    const message = createBaseMessageIntent();
-    message.nonce = object.nonce ?? undefined;
-    message.content = object.content ?? undefined;
-    message.attachments = object.attachments?.map((e) => e) || [];
-    message.replies = object.replies?.map((e) => ReplyIntent.fromPartial(e)) || [];
-    message.embeds = object.embeds?.map((e) => EmbedSendable.fromPartial(e)) || [];
-    message.masquerade = (object.masquerade !== undefined && object.masquerade !== null)
-      ? Masquerade.fromPartial(object.masquerade)
-      : undefined;
-    message.interactions = (object.interactions !== undefined && object.interactions !== null)
-      ? Interactions.fromPartial(object.interactions)
-      : undefined;
-    message.flags = object.flags ?? undefined;
     return message;
   },
 };
@@ -936,6 +758,333 @@ export const MessagesGetResponseData: MessageFns<MessagesGetResponseData> = {
     message.messages = object.messages?.map((e) => Message.fromPartial(e)) || [];
     message.users = object.users?.map((e) => APIUser.fromPartial(e)) || [];
     message.members = object.members?.map((e) => ServerMember.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseMessagesCreateRequest(): MessagesCreateRequest {
+  return {
+    nonce: undefined,
+    content: undefined,
+    attachments: [],
+    replies: [],
+    embeds: [],
+    masquerade: undefined,
+    interactions: undefined,
+    flags: undefined,
+  };
+}
+
+export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
+  encode(message: MessagesCreateRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.nonce !== undefined) {
+      writer.uint32(10).string(message.nonce);
+    }
+    if (message.content !== undefined) {
+      writer.uint32(18).string(message.content);
+    }
+    for (const v of message.attachments) {
+      writer.uint32(26).string(v!);
+    }
+    for (const v of message.replies) {
+      ReplyIntent.encode(v!, writer.uint32(34).fork()).join();
+    }
+    for (const v of message.embeds) {
+      EmbedSendable.encode(v!, writer.uint32(42).fork()).join();
+    }
+    if (message.masquerade !== undefined) {
+      Masquerade.encode(message.masquerade, writer.uint32(50).fork()).join();
+    }
+    if (message.interactions !== undefined) {
+      Interactions.encode(message.interactions, writer.uint32(58).fork()).join();
+    }
+    if (message.flags !== undefined) {
+      writer.uint32(64).uint32(message.flags);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MessagesCreateRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMessagesCreateRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.nonce = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.content = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.attachments.push(reader.string());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.replies.push(ReplyIntent.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.embeds.push(EmbedSendable.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.masquerade = Masquerade.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.interactions = Interactions.decode(reader, reader.uint32());
+          continue;
+        }
+        case 8: {
+          if (tag !== 64) {
+            break;
+          }
+
+          message.flags = reader.uint32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MessagesCreateRequest {
+    return {
+      nonce: isSet(object.nonce) ? globalThis.String(object.nonce) : undefined,
+      content: isSet(object.content) ? globalThis.String(object.content) : undefined,
+      attachments: globalThis.Array.isArray(object?.attachments)
+        ? object.attachments.map((e: any) => globalThis.String(e))
+        : [],
+      replies: globalThis.Array.isArray(object?.replies) ? object.replies.map((e: any) => ReplyIntent.fromJSON(e)) : [],
+      embeds: globalThis.Array.isArray(object?.embeds) ? object.embeds.map((e: any) => EmbedSendable.fromJSON(e)) : [],
+      masquerade: isSet(object.masquerade) ? Masquerade.fromJSON(object.masquerade) : undefined,
+      interactions: isSet(object.interactions) ? Interactions.fromJSON(object.interactions) : undefined,
+      flags: isSet(object.flags) ? globalThis.Number(object.flags) : undefined,
+    };
+  },
+
+  toJSON(message: MessagesCreateRequest): unknown {
+    const obj: any = {};
+    if (message.nonce !== undefined) {
+      obj.nonce = message.nonce;
+    }
+    if (message.content !== undefined) {
+      obj.content = message.content;
+    }
+    if (message.attachments?.length) {
+      obj.attachments = message.attachments;
+    }
+    if (message.replies?.length) {
+      obj.replies = message.replies.map((e) => ReplyIntent.toJSON(e));
+    }
+    if (message.embeds?.length) {
+      obj.embeds = message.embeds.map((e) => EmbedSendable.toJSON(e));
+    }
+    if (message.masquerade !== undefined) {
+      obj.masquerade = Masquerade.toJSON(message.masquerade);
+    }
+    if (message.interactions !== undefined) {
+      obj.interactions = Interactions.toJSON(message.interactions);
+    }
+    if (message.flags !== undefined) {
+      obj.flags = Math.round(message.flags);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MessagesCreateRequest>, I>>(base?: I): MessagesCreateRequest {
+    return MessagesCreateRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MessagesCreateRequest>, I>>(object: I): MessagesCreateRequest {
+    const message = createBaseMessagesCreateRequest();
+    message.nonce = object.nonce ?? undefined;
+    message.content = object.content ?? undefined;
+    message.attachments = object.attachments?.map((e) => e) || [];
+    message.replies = object.replies?.map((e) => ReplyIntent.fromPartial(e)) || [];
+    message.embeds = object.embeds?.map((e) => EmbedSendable.fromPartial(e)) || [];
+    message.masquerade = (object.masquerade !== undefined && object.masquerade !== null)
+      ? Masquerade.fromPartial(object.masquerade)
+      : undefined;
+    message.interactions = (object.interactions !== undefined && object.interactions !== null)
+      ? Interactions.fromPartial(object.interactions)
+      : undefined;
+    message.flags = object.flags ?? undefined;
+    return message;
+  },
+};
+
+function createBaseMessagesCreateResponse(): MessagesCreateResponse {
+  return { data: undefined, error: undefined };
+}
+
+export const MessagesCreateResponse: MessageFns<MessagesCreateResponse> = {
+  encode(message: MessagesCreateResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.data !== undefined) {
+      MessagesGetResponseData.encode(message.data, writer.uint32(10).fork()).join();
+    }
+    if (message.error !== undefined) {
+      AppError.encode(message.error, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MessagesCreateResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMessagesCreateResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.data = MessagesGetResponseData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.error = AppError.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MessagesCreateResponse {
+    return {
+      data: isSet(object.data) ? MessagesGetResponseData.fromJSON(object.data) : undefined,
+      error: isSet(object.error) ? AppError.fromJSON(object.error) : undefined,
+    };
+  },
+
+  toJSON(message: MessagesCreateResponse): unknown {
+    const obj: any = {};
+    if (message.data !== undefined) {
+      obj.data = MessagesGetResponseData.toJSON(message.data);
+    }
+    if (message.error !== undefined) {
+      obj.error = AppError.toJSON(message.error);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MessagesCreateResponse>, I>>(base?: I): MessagesCreateResponse {
+    return MessagesCreateResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MessagesCreateResponse>, I>>(object: I): MessagesCreateResponse {
+    const message = createBaseMessagesCreateResponse();
+    message.data = (object.data !== undefined && object.data !== null)
+      ? MessagesGetResponseData.fromPartial(object.data)
+      : undefined;
+    message.error = (object.error !== undefined && object.error !== null)
+      ? AppError.fromPartial(object.error)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseMessagesCreateResponseData(): MessagesCreateResponseData {
+  return { messages: [] };
+}
+
+export const MessagesCreateResponseData: MessageFns<MessagesCreateResponseData> = {
+  encode(message: MessagesCreateResponseData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.messages) {
+      Message.encode(v!, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MessagesCreateResponseData {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMessagesCreateResponseData();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.messages.push(Message.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MessagesCreateResponseData {
+    return {
+      messages: globalThis.Array.isArray(object?.messages) ? object.messages.map((e: any) => Message.fromJSON(e)) : [],
+    };
+  },
+
+  toJSON(message: MessagesCreateResponseData): unknown {
+    const obj: any = {};
+    if (message.messages?.length) {
+      obj.messages = message.messages.map((e) => Message.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MessagesCreateResponseData>, I>>(base?: I): MessagesCreateResponseData {
+    return MessagesCreateResponseData.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MessagesCreateResponseData>, I>>(object: I): MessagesCreateResponseData {
+    const message = createBaseMessagesCreateResponseData();
+    message.messages = object.messages?.map((e) => Message.fromPartial(e)) || [];
     return message;
   },
 };

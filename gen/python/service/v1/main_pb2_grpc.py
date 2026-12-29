@@ -100,6 +100,11 @@ class ChatyServiceStub(object):
                 request_serializer=service_dot_v1_dot_messages__pb2.MessagesGetRequest.SerializeToString,
                 response_deserializer=service_dot_v1_dot_messages__pb2.MessagesGetResponse.FromString,
                 _registered_method=True)
+        self.MessagesCreate = channel.unary_unary(
+                '/service.v1.ChatyService/MessagesCreate',
+                request_serializer=service_dot_v1_dot_messages__pb2.MessagesCreateRequest.SerializeToString,
+                response_deserializer=service_dot_v1_dot_messages__pb2.MessagesCreateResponse.FromString,
+                _registered_method=True)
         self.ServersCreate = channel.unary_unary(
                 '/service.v1.ChatyService/ServersCreate',
                 request_serializer=service_dot_v1_dot_servers__pb2.ServersCreateRequest.SerializeToString,
@@ -187,6 +192,12 @@ class ChatyServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def MessagesCreate(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ServersCreate(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -261,6 +272,11 @@ def add_ChatyServiceServicer_to_server(servicer, server):
                     servicer.MessagesGet,
                     request_deserializer=service_dot_v1_dot_messages__pb2.MessagesGetRequest.FromString,
                     response_serializer=service_dot_v1_dot_messages__pb2.MessagesGetResponse.SerializeToString,
+            ),
+            'MessagesCreate': grpc.unary_unary_rpc_method_handler(
+                    servicer.MessagesCreate,
+                    request_deserializer=service_dot_v1_dot_messages__pb2.MessagesCreateRequest.FromString,
+                    response_serializer=service_dot_v1_dot_messages__pb2.MessagesCreateResponse.SerializeToString,
             ),
             'ServersCreate': grpc.unary_unary_rpc_method_handler(
                     servicer.ServersCreate,
@@ -597,6 +613,33 @@ class ChatyService(object):
             '/service.v1.ChatyService/MessagesGet',
             service_dot_v1_dot_messages__pb2.MessagesGetRequest.SerializeToString,
             service_dot_v1_dot_messages__pb2.MessagesGetResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def MessagesCreate(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/service.v1.ChatyService/MessagesCreate',
+            service_dot_v1_dot_messages__pb2.MessagesCreateRequest.SerializeToString,
+            service_dot_v1_dot_messages__pb2.MessagesCreateResponse.FromString,
             options,
             channel_credentials,
             insecure,

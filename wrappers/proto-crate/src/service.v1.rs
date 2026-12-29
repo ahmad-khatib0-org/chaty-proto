@@ -1508,38 +1508,6 @@ pub struct EmbedSendable {
     #[prost(string, optional, tag = "6")]
     pub colour: ::core::option::Option<::prost::alloc::string::String>,
 }
-/// Data message for sending
-#[derive(serde::Serialize, serde::Deserialize)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct MessageIntent {
-    /// @description Unique token to prevent duplicate message sending
-    #[prost(string, optional, tag = "1")]
-    pub nonce: ::core::option::Option<::prost::alloc::string::String>,
-    /// @description Message content to send
-    #[prost(string, optional, tag = "2")]
-    pub content: ::core::option::Option<::prost::alloc::string::String>,
-    /// @description Attachments to include in message
-    #[prost(string, repeated, tag = "3")]
-    pub attachments: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
-    /// @description Messages to reply to
-    #[prost(message, repeated, tag = "4")]
-    pub replies: ::prost::alloc::vec::Vec<ReplyIntent>,
-    /// @description Embeds to include in message
-    ///
-    /// Text embed content contributes to the content length cap
-    #[prost(message, repeated, tag = "5")]
-    pub embeds: ::prost::alloc::vec::Vec<EmbedSendable>,
-    /// @description Masquerade to apply to this message
-    #[prost(message, optional, tag = "6")]
-    pub masquerade: ::core::option::Option<Masquerade>,
-    /// @description Information about how this message should be interacted with
-    #[prost(message, optional, tag = "7")]
-    pub interactions: ::core::option::Option<Interactions>,
-    /// Format: uint32
-    /// @description Bitfield of message flags
-    #[prost(uint32, optional, tag = "8")]
-    pub flags: ::core::option::Option<u32>,
-}
 /// Options for querying messages
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1594,6 +1562,61 @@ pub struct MessagesGetResponseData {
     pub users: ::prost::alloc::vec::Vec<ApiUser>,
     #[prost(message, repeated, tag = "3")]
     pub members: ::prost::alloc::vec::Vec<ServerMember>,
+}
+/// Data message for sending
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MessagesCreateRequest {
+    /// @description Unique token to prevent duplicate message sending
+    #[prost(string, optional, tag = "1")]
+    pub nonce: ::core::option::Option<::prost::alloc::string::String>,
+    /// @description Message content to send
+    #[prost(string, optional, tag = "2")]
+    pub content: ::core::option::Option<::prost::alloc::string::String>,
+    /// @description Attachments to include in message
+    #[prost(string, repeated, tag = "3")]
+    pub attachments: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// @description Messages to reply to
+    #[prost(message, repeated, tag = "4")]
+    pub replies: ::prost::alloc::vec::Vec<ReplyIntent>,
+    /// @description Embeds to include in message
+    ///
+    /// Text embed content contributes to the content length cap
+    #[prost(message, repeated, tag = "5")]
+    pub embeds: ::prost::alloc::vec::Vec<EmbedSendable>,
+    /// @description Masquerade to apply to this message
+    #[prost(message, optional, tag = "6")]
+    pub masquerade: ::core::option::Option<Masquerade>,
+    /// @description Information about how this message should be interacted with
+    #[prost(message, optional, tag = "7")]
+    pub interactions: ::core::option::Option<Interactions>,
+    /// Format: uint32
+    /// @description Bitfield of message flags
+    #[prost(uint32, optional, tag = "8")]
+    pub flags: ::core::option::Option<u32>,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MessagesCreateResponse {
+    #[prost(oneof = "messages_create_response::Response", tags = "1, 2")]
+    pub response: ::core::option::Option<messages_create_response::Response>,
+}
+/// Nested message and enum types in `MessagesCreateResponse`.
+pub mod messages_create_response {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Response {
+        #[prost(message, tag = "1")]
+        Data(super::MessagesGetResponseData),
+        #[prost(message, tag = "2")]
+        Error(super::super::super::shared::v1::AppError),
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MessagesCreateResponseData {
+    #[prost(message, repeated, tag = "1")]
+    pub messages: ::prost::alloc::vec::Vec<Message>,
 }
 /// Message sort direction
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -2184,6 +2207,30 @@ pub mod chaty_service_client {
                 .insert(GrpcMethod::new("service.v1.ChatyService", "MessagesGet"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn messages_create(
+            &mut self,
+            request: impl tonic::IntoRequest<super::MessagesCreateRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::MessagesCreateResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/service.v1.ChatyService/MessagesCreate",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("service.v1.ChatyService", "MessagesCreate"));
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn servers_create(
             &mut self,
             request: impl tonic::IntoRequest<super::ServersCreateRequest>,
@@ -2329,6 +2376,13 @@ pub mod chaty_service_server {
             request: tonic::Request<super::MessagesGetRequest>,
         ) -> std::result::Result<
             tonic::Response<super::MessagesGetResponse>,
+            tonic::Status,
+        >;
+        async fn messages_create(
+            &self,
+            request: tonic::Request<super::MessagesCreateRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::MessagesCreateResponse>,
             tonic::Status,
         >;
         async fn servers_create(
@@ -2954,6 +3008,51 @@ pub mod chaty_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = MessagesGetSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/service.v1.ChatyService/MessagesCreate" => {
+                    #[allow(non_camel_case_types)]
+                    struct MessagesCreateSvc<T: ChatyService>(pub Arc<T>);
+                    impl<
+                        T: ChatyService,
+                    > tonic::server::UnaryService<super::MessagesCreateRequest>
+                    for MessagesCreateSvc<T> {
+                        type Response = super::MessagesCreateResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::MessagesCreateRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as ChatyService>::messages_create(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = MessagesCreateSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

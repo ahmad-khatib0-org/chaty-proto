@@ -23,6 +23,7 @@ service ChatyService {
   rpc SearchUsernames(SearchUsernamesRequest) returns (SearchUsernamesResponse);
   rpc SearchMessage(SearchMessageRequest) returns (SearchMessageResponse);
   rpc MessagesGet(MessagesGetRequest) returns (MessagesGetResponse);
+  rpc MessagesCreate(MessagesCreateRequest) returns (MessagesCreateResponse);
   rpc ServersCreate(ServersCreateRequest) returns (ServersCreateResponse);
   rpc ServerMembersGet(ServerMembersGetRequest) returns (ServerMembersGetResponse);
 }

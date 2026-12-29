@@ -26,7 +26,7 @@ import {
   GroupsRecipientsGetRequest,
   GroupsRecipientsGetResponse,
 } from "./groups.js";
-import { MessagesGetRequest, MessagesGetResponse } from "./messages.js";
+import { MessagesCreateRequest, MessagesCreateResponse, MessagesGetRequest, MessagesGetResponse } from "./messages.js";
 import {
   SearchMessageRequest,
   SearchMessageResponse,
@@ -173,6 +173,17 @@ export const ChatyServiceService = {
     responseSerialize: (value: MessagesGetResponse): Buffer => Buffer.from(MessagesGetResponse.encode(value).finish()),
     responseDeserialize: (value: Buffer): MessagesGetResponse => MessagesGetResponse.decode(value),
   },
+  messagesCreate: {
+    path: "/service.v1.ChatyService/MessagesCreate",
+    requestStream: false,
+    responseStream: false,
+    requestSerialize: (value: MessagesCreateRequest): Buffer =>
+      Buffer.from(MessagesCreateRequest.encode(value).finish()),
+    requestDeserialize: (value: Buffer): MessagesCreateRequest => MessagesCreateRequest.decode(value),
+    responseSerialize: (value: MessagesCreateResponse): Buffer =>
+      Buffer.from(MessagesCreateResponse.encode(value).finish()),
+    responseDeserialize: (value: Buffer): MessagesCreateResponse => MessagesCreateResponse.decode(value),
+  },
   serversCreate: {
     path: "/service.v1.ChatyService/ServersCreate",
     requestStream: false,
@@ -209,6 +220,7 @@ export interface ChatyServiceServer extends UntypedServiceImplementation {
   searchUsernames: handleUnaryCall<SearchUsernamesRequest, SearchUsernamesResponse>;
   searchMessage: handleUnaryCall<SearchMessageRequest, SearchMessageResponse>;
   messagesGet: handleUnaryCall<MessagesGetRequest, MessagesGetResponse>;
+  messagesCreate: handleUnaryCall<MessagesCreateRequest, MessagesCreateResponse>;
   serversCreate: handleUnaryCall<ServersCreateRequest, ServersCreateResponse>;
   serverMembersGet: handleUnaryCall<ServerMembersGetRequest, ServerMembersGetResponse>;
 }
@@ -393,6 +405,21 @@ export interface ChatyServiceClient extends Client {
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: MessagesGetResponse) => void,
+  ): ClientUnaryCall;
+  messagesCreate(
+    request: MessagesCreateRequest,
+    callback: (error: ServiceError | null, response: MessagesCreateResponse) => void,
+  ): ClientUnaryCall;
+  messagesCreate(
+    request: MessagesCreateRequest,
+    metadata: Metadata,
+    callback: (error: ServiceError | null, response: MessagesCreateResponse) => void,
+  ): ClientUnaryCall;
+  messagesCreate(
+    request: MessagesCreateRequest,
+    metadata: Metadata,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: MessagesCreateResponse) => void,
   ): ClientUnaryCall;
   serversCreate(
     request: ServersCreateRequest,

@@ -18,7 +18,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file service/v1/messages.proto.
  */
 export const file_service_v1_messages: GenFile = /*@__PURE__*/
-  fileDesc("ChlzZXJ2aWNlL3YxL21lc3NhZ2VzLnByb3RvEgpzZXJ2aWNlLnYxIkYKC1JlcGx5SW50ZW50EgoKAmlkGAEgASgJEg8KB21lbnRpb24YAiABKAgSGgoSZmFpbF9pZl9ub3RfZXhpc3RzGAMgASgIItMBCg1FbWJlZFNlbmRhYmxlEhUKCGljb25fdXJsGAEgASgJSACIAQESEAoDdXJsGAIgASgJSAGIAQESEgoFdGl0bGUYAyABKAlIAogBARIYCgtkZXNjcmlwdGlvbhgEIAEoCUgDiAEBEhIKBW1lZGlhGAUgASgJSASIAQESEwoGY29sb3VyGAYgASgJSAWIAQFCCwoJX2ljb25fdXJsQgYKBF91cmxCCAoGX3RpdGxlQg4KDF9kZXNjcmlwdGlvbkIICgZfbWVkaWFCCQoHX2NvbG91ciLdAgoNTWVzc2FnZUludGVudBISCgVub25jZRgBIAEoCUgAiAEBEhQKB2NvbnRlbnQYAiABKAlIAYgBARITCgthdHRhY2htZW50cxgDIAMoCRIoCgdyZXBsaWVzGAQgAygLMhcuc2VydmljZS52MS5SZXBseUludGVudBIpCgZlbWJlZHMYBSADKAsyGS5zZXJ2aWNlLnYxLkVtYmVkU2VuZGFibGUSLwoKbWFzcXVlcmFkZRgGIAEoCzIWLnNlcnZpY2UudjEuTWFzcXVlcmFkZUgCiAEBEjMKDGludGVyYWN0aW9ucxgHIAEoCzIYLnNlcnZpY2UudjEuSW50ZXJhY3Rpb25zSAOIAQESEgoFZmxhZ3MYCCABKA1IBIgBAUIICgZfbm9uY2VCCgoIX2NvbnRlbnRCDQoLX21hc3F1ZXJhZGVCDwoNX2ludGVyYWN0aW9uc0IICgZfZmxhZ3MihwIKEk1lc3NhZ2VzR2V0UmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJEhIKBWxpbWl0GAIgASgDSACIAQESEwoGYmVmb3JlGAMgASgJSAGIAQESEgoFYWZ0ZXIYBCABKAlIAogBARIqCgRzb3J0GAUgASgOMhcuc2VydmljZS52MS5NZXNzYWdlU29ydEgDiAEBEhMKBm5lYXJieRgGIAEoCUgEiAEBEhoKDWluY2x1ZGVfdXNlcnMYByABKAhIBYgBAUIICgZfbGltaXRCCQoHX2JlZm9yZUIICgZfYWZ0ZXJCBwoFX3NvcnRCCQoHX25lYXJieUIQCg5faW5jbHVkZV91c2VycyJ8ChNNZXNzYWdlc0dldFJlc3BvbnNlEjMKBGRhdGEYASABKAsyIy5zZXJ2aWNlLnYxLk1lc3NhZ2VzR2V0UmVzcG9uc2VEYXRhSAASJAoFZXJyb3IYAiABKAsyEy5zaGFyZWQudjEuQXBwRXJyb3JIAEIKCghyZXNwb25zZSKPAQoXTWVzc2FnZXNHZXRSZXNwb25zZURhdGESJQoIbWVzc2FnZXMYASADKAsyEy5zZXJ2aWNlLnYxLk1lc3NhZ2USIgoFdXNlcnMYAiADKAsyEy5zZXJ2aWNlLnYxLkFQSVVzZXISKQoHbWVtYmVycxgDIAMoCzIYLnNlcnZpY2UudjEuU2VydmVyTWVtYmVyKnkKC01lc3NhZ2VTb3J0EhwKGE1FU1NBR0VfU09SVF9VTlNQRUNJRklFRBAAEhcKE01FU1NBR0VfU09SVF9MQVRFU1QQARIXChNNRVNTQUdFX1NPUlRfT0xERVNUEAISGgoWTUVTU0FHRV9TT1JUX1JFTEVWQU5DRRADYgZwcm90bzM", [file_service_v1_messages_db, file_service_v1_server_members_db, file_service_v1_users, file_shared_v1_error]);
+  fileDesc("ChlzZXJ2aWNlL3YxL21lc3NhZ2VzLnByb3RvEgpzZXJ2aWNlLnYxIkYKC1JlcGx5SW50ZW50EgoKAmlkGAEgASgJEg8KB21lbnRpb24YAiABKAgSGgoSZmFpbF9pZl9ub3RfZXhpc3RzGAMgASgIItMBCg1FbWJlZFNlbmRhYmxlEhUKCGljb25fdXJsGAEgASgJSACIAQESEAoDdXJsGAIgASgJSAGIAQESEgoFdGl0bGUYAyABKAlIAogBARIYCgtkZXNjcmlwdGlvbhgEIAEoCUgDiAEBEhIKBW1lZGlhGAUgASgJSASIAQESEwoGY29sb3VyGAYgASgJSAWIAQFCCwoJX2ljb25fdXJsQgYKBF91cmxCCAoGX3RpdGxlQg4KDF9kZXNjcmlwdGlvbkIICgZfbWVkaWFCCQoHX2NvbG91ciKHAgoSTWVzc2FnZXNHZXRSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSEgoFbGltaXQYAiABKANIAIgBARITCgZiZWZvcmUYAyABKAlIAYgBARISCgVhZnRlchgEIAEoCUgCiAEBEioKBHNvcnQYBSABKA4yFy5zZXJ2aWNlLnYxLk1lc3NhZ2VTb3J0SAOIAQESEwoGbmVhcmJ5GAYgASgJSASIAQESGgoNaW5jbHVkZV91c2VycxgHIAEoCEgFiAEBQggKBl9saW1pdEIJCgdfYmVmb3JlQggKBl9hZnRlckIHCgVfc29ydEIJCgdfbmVhcmJ5QhAKDl9pbmNsdWRlX3VzZXJzInwKE01lc3NhZ2VzR2V0UmVzcG9uc2USMwoEZGF0YRgBIAEoCzIjLnNlcnZpY2UudjEuTWVzc2FnZXNHZXRSZXNwb25zZURhdGFIABIkCgVlcnJvchgCIAEoCzITLnNoYXJlZC52MS5BcHBFcnJvckgAQgoKCHJlc3BvbnNlIo8BChdNZXNzYWdlc0dldFJlc3BvbnNlRGF0YRIlCghtZXNzYWdlcxgBIAMoCzITLnNlcnZpY2UudjEuTWVzc2FnZRIiCgV1c2VycxgCIAMoCzITLnNlcnZpY2UudjEuQVBJVXNlchIpCgdtZW1iZXJzGAMgAygLMhguc2VydmljZS52MS5TZXJ2ZXJNZW1iZXIi5QIKFU1lc3NhZ2VzQ3JlYXRlUmVxdWVzdBISCgVub25jZRgBIAEoCUgAiAEBEhQKB2NvbnRlbnQYAiABKAlIAYgBARITCgthdHRhY2htZW50cxgDIAMoCRIoCgdyZXBsaWVzGAQgAygLMhcuc2VydmljZS52MS5SZXBseUludGVudBIpCgZlbWJlZHMYBSADKAsyGS5zZXJ2aWNlLnYxLkVtYmVkU2VuZGFibGUSLwoKbWFzcXVlcmFkZRgGIAEoCzIWLnNlcnZpY2UudjEuTWFzcXVlcmFkZUgCiAEBEjMKDGludGVyYWN0aW9ucxgHIAEoCzIYLnNlcnZpY2UudjEuSW50ZXJhY3Rpb25zSAOIAQESEgoFZmxhZ3MYCCABKA1IBIgBAUIICgZfbm9uY2VCCgoIX2NvbnRlbnRCDQoLX21hc3F1ZXJhZGVCDwoNX2ludGVyYWN0aW9uc0IICgZfZmxhZ3MifwoWTWVzc2FnZXNDcmVhdGVSZXNwb25zZRIzCgRkYXRhGAEgASgLMiMuc2VydmljZS52MS5NZXNzYWdlc0dldFJlc3BvbnNlRGF0YUgAEiQKBWVycm9yGAIgASgLMhMuc2hhcmVkLnYxLkFwcEVycm9ySABCCgoIcmVzcG9uc2UiQwoaTWVzc2FnZXNDcmVhdGVSZXNwb25zZURhdGESJQoIbWVzc2FnZXMYASADKAsyEy5zZXJ2aWNlLnYxLk1lc3NhZ2UqeQoLTWVzc2FnZVNvcnQSHAoYTUVTU0FHRV9TT1JUX1VOU1BFQ0lGSUVEEAASFwoTTUVTU0FHRV9TT1JUX0xBVEVTVBABEhcKE01FU1NBR0VfU09SVF9PTERFU1QQAhIaChZNRVNTQUdFX1NPUlRfUkVMRVZBTkNFEANiBnByb3RvMw", [file_service_v1_messages_db, file_service_v1_server_members_db, file_service_v1_users, file_shared_v1_error]);
 
 /**
  * *  What this message should reply to and how 
@@ -113,11 +113,130 @@ export const EmbedSendableSchema: GenMessage<EmbedSendable> = /*@__PURE__*/
   messageDesc(file_service_v1_messages, 1);
 
 /**
+ * Options for querying messages
+ *
+ * @generated from message service.v1.MessagesGetRequest
+ */
+export type MessagesGetRequest = Message<"service.v1.MessagesGetRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * Maximum number of messages to fetch
+   * For fetching nearby messages, this is `(limit + 2)`
+   *
+   * @generated from field: optional int64 limit = 2;
+   */
+  limit?: bigint;
+
+  /**
+   * Message id before which messages should be fetched
+   *
+   * @generated from field: optional string before = 3;
+   */
+  before?: string;
+
+  /**
+   * Message id after which messages should be fetched
+   *
+   * @generated from field: optional string after = 4;
+   */
+  after?: string;
+
+  /**
+   * Message sort direction
+   *
+   * @generated from field: optional service.v1.MessageSort sort = 5;
+   */
+  sort?: MessageSort;
+
+  /**
+   * Message id to search around
+   * Specifying 'nearby' ignores 'before', 'after' and 'sort'.
+   * It will also take half of limit rounded as the limits to each side.
+   * It also fetches the message ID specified.
+   *
+   * @generated from field: optional string nearby = 6;
+   */
+  nearby?: string;
+
+  /**
+   * @generated from field: optional bool include_users = 7;
+   */
+  includeUsers?: boolean;
+};
+
+/**
+ * Describes the message service.v1.MessagesGetRequest.
+ * Use `create(MessagesGetRequestSchema)` to create a new message.
+ */
+export const MessagesGetRequestSchema: GenMessage<MessagesGetRequest> = /*@__PURE__*/
+  messageDesc(file_service_v1_messages, 2);
+
+/**
+ * @generated from message service.v1.MessagesGetResponse
+ */
+export type MessagesGetResponse = Message<"service.v1.MessagesGetResponse"> & {
+  /**
+   * @generated from oneof service.v1.MessagesGetResponse.response
+   */
+  response: {
+    /**
+     * @generated from field: service.v1.MessagesGetResponseData data = 1;
+     */
+    value: MessagesGetResponseData;
+    case: "data";
+  } | {
+    /**
+     * @generated from field: shared.v1.AppError error = 2;
+     */
+    value: AppError;
+    case: "error";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message service.v1.MessagesGetResponse.
+ * Use `create(MessagesGetResponseSchema)` to create a new message.
+ */
+export const MessagesGetResponseSchema: GenMessage<MessagesGetResponse> = /*@__PURE__*/
+  messageDesc(file_service_v1_messages, 3);
+
+/**
+ * @generated from message service.v1.MessagesGetResponseData
+ */
+export type MessagesGetResponseData = Message<"service.v1.MessagesGetResponseData"> & {
+  /**
+   * @generated from field: repeated service.v1.Message messages = 1;
+   */
+  messages: Message$1[];
+
+  /**
+   * @generated from field: repeated service.v1.APIUser users = 2;
+   */
+  users: APIUser[];
+
+  /**
+   * @generated from field: repeated service.v1.ServerMember members = 3;
+   */
+  members: ServerMember[];
+};
+
+/**
+ * Describes the message service.v1.MessagesGetResponseData.
+ * Use `create(MessagesGetResponseDataSchema)` to create a new message.
+ */
+export const MessagesGetResponseDataSchema: GenMessage<MessagesGetResponseData> = /*@__PURE__*/
+  messageDesc(file_service_v1_messages, 4);
+
+/**
  * Data message for sending
  *
- * @generated from message service.v1.MessageIntent
+ * @generated from message service.v1.MessagesCreateRequest
  */
-export type MessageIntent = Message<"service.v1.MessageIntent"> & {
+export type MessagesCreateRequest = Message<"service.v1.MessagesCreateRequest"> & {
   /**
    * @description Unique token to prevent duplicate message sending
    *
@@ -179,81 +298,18 @@ export type MessageIntent = Message<"service.v1.MessageIntent"> & {
 };
 
 /**
- * Describes the message service.v1.MessageIntent.
- * Use `create(MessageIntentSchema)` to create a new message.
+ * Describes the message service.v1.MessagesCreateRequest.
+ * Use `create(MessagesCreateRequestSchema)` to create a new message.
  */
-export const MessageIntentSchema: GenMessage<MessageIntent> = /*@__PURE__*/
-  messageDesc(file_service_v1_messages, 2);
+export const MessagesCreateRequestSchema: GenMessage<MessagesCreateRequest> = /*@__PURE__*/
+  messageDesc(file_service_v1_messages, 5);
 
 /**
- * Options for querying messages
- *
- * @generated from message service.v1.MessagesGetRequest
+ * @generated from message service.v1.MessagesCreateResponse
  */
-export type MessagesGetRequest = Message<"service.v1.MessagesGetRequest"> & {
+export type MessagesCreateResponse = Message<"service.v1.MessagesCreateResponse"> & {
   /**
-   * @generated from field: string channel_id = 1;
-   */
-  channelId: string;
-
-  /**
-   * Maximum number of messages to fetch
-   * For fetching nearby messages, this is `(limit + 2)`
-   *
-   * @generated from field: optional int64 limit = 2;
-   */
-  limit?: bigint;
-
-  /**
-   * Message id before which messages should be fetched
-   *
-   * @generated from field: optional string before = 3;
-   */
-  before?: string;
-
-  /**
-   * Message id after which messages should be fetched
-   *
-   * @generated from field: optional string after = 4;
-   */
-  after?: string;
-
-  /**
-   * Message sort direction
-   *
-   * @generated from field: optional service.v1.MessageSort sort = 5;
-   */
-  sort?: MessageSort;
-
-  /**
-   * Message id to search around
-   * Specifying 'nearby' ignores 'before', 'after' and 'sort'.
-   * It will also take half of limit rounded as the limits to each side.
-   * It also fetches the message ID specified.
-   *
-   * @generated from field: optional string nearby = 6;
-   */
-  nearby?: string;
-
-  /**
-   * @generated from field: optional bool include_users = 7;
-   */
-  includeUsers?: boolean;
-};
-
-/**
- * Describes the message service.v1.MessagesGetRequest.
- * Use `create(MessagesGetRequestSchema)` to create a new message.
- */
-export const MessagesGetRequestSchema: GenMessage<MessagesGetRequest> = /*@__PURE__*/
-  messageDesc(file_service_v1_messages, 3);
-
-/**
- * @generated from message service.v1.MessagesGetResponse
- */
-export type MessagesGetResponse = Message<"service.v1.MessagesGetResponse"> & {
-  /**
-   * @generated from oneof service.v1.MessagesGetResponse.response
+   * @generated from oneof service.v1.MessagesCreateResponse.response
    */
   response: {
     /**
@@ -271,38 +327,28 @@ export type MessagesGetResponse = Message<"service.v1.MessagesGetResponse"> & {
 };
 
 /**
- * Describes the message service.v1.MessagesGetResponse.
- * Use `create(MessagesGetResponseSchema)` to create a new message.
+ * Describes the message service.v1.MessagesCreateResponse.
+ * Use `create(MessagesCreateResponseSchema)` to create a new message.
  */
-export const MessagesGetResponseSchema: GenMessage<MessagesGetResponse> = /*@__PURE__*/
-  messageDesc(file_service_v1_messages, 4);
+export const MessagesCreateResponseSchema: GenMessage<MessagesCreateResponse> = /*@__PURE__*/
+  messageDesc(file_service_v1_messages, 6);
 
 /**
- * @generated from message service.v1.MessagesGetResponseData
+ * @generated from message service.v1.MessagesCreateResponseData
  */
-export type MessagesGetResponseData = Message<"service.v1.MessagesGetResponseData"> & {
+export type MessagesCreateResponseData = Message<"service.v1.MessagesCreateResponseData"> & {
   /**
    * @generated from field: repeated service.v1.Message messages = 1;
    */
   messages: Message$1[];
-
-  /**
-   * @generated from field: repeated service.v1.APIUser users = 2;
-   */
-  users: APIUser[];
-
-  /**
-   * @generated from field: repeated service.v1.ServerMember members = 3;
-   */
-  members: ServerMember[];
 };
 
 /**
- * Describes the message service.v1.MessagesGetResponseData.
- * Use `create(MessagesGetResponseDataSchema)` to create a new message.
+ * Describes the message service.v1.MessagesCreateResponseData.
+ * Use `create(MessagesCreateResponseDataSchema)` to create a new message.
  */
-export const MessagesGetResponseDataSchema: GenMessage<MessagesGetResponseData> = /*@__PURE__*/
-  messageDesc(file_service_v1_messages, 5);
+export const MessagesCreateResponseDataSchema: GenMessage<MessagesCreateResponseData> = /*@__PURE__*/
+  messageDesc(file_service_v1_messages, 7);
 
 /**
  * Message sort direction

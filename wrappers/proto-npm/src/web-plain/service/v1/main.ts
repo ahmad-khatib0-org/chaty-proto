@@ -15,7 +15,7 @@ import {
   GroupsRecipientsGetRequest,
   GroupsRecipientsGetResponse,
 } from "./groups";
-import { MessagesGetRequest, MessagesGetResponse } from "./messages";
+import { MessagesCreateRequest, MessagesCreateResponse, MessagesGetRequest, MessagesGetResponse } from "./messages";
 import { SearchMessageRequest, SearchMessageResponse, SearchUsernamesRequest, SearchUsernamesResponse } from "./search";
 import { ServerMembersGetRequest, ServerMembersGetResponse } from "./server_members";
 import { ServersCreateRequest, ServersCreateResponse } from "./servers";
@@ -47,6 +47,7 @@ export interface ChatyService {
   SearchUsernames(request: SearchUsernamesRequest): Promise<SearchUsernamesResponse>;
   SearchMessage(request: SearchMessageRequest): Promise<SearchMessageResponse>;
   MessagesGet(request: MessagesGetRequest): Promise<MessagesGetResponse>;
+  MessagesCreate(request: MessagesCreateRequest): Promise<MessagesCreateResponse>;
   ServersCreate(request: ServersCreateRequest): Promise<ServersCreateResponse>;
   ServerMembersGet(request: ServerMembersGetRequest): Promise<ServerMembersGetResponse>;
 }
@@ -70,6 +71,7 @@ export class ChatyServiceClientImpl implements ChatyService {
     this.SearchUsernames = this.SearchUsernames.bind(this);
     this.SearchMessage = this.SearchMessage.bind(this);
     this.MessagesGet = this.MessagesGet.bind(this);
+    this.MessagesCreate = this.MessagesCreate.bind(this);
     this.ServersCreate = this.ServersCreate.bind(this);
     this.ServerMembersGet = this.ServerMembersGet.bind(this);
   }
@@ -143,6 +145,12 @@ export class ChatyServiceClientImpl implements ChatyService {
     const data = MessagesGetRequest.encode(request).finish();
     const promise = this.rpc.request(this.service, "MessagesGet", data);
     return promise.then((data) => MessagesGetResponse.decode(new BinaryReader(data)));
+  }
+
+  MessagesCreate(request: MessagesCreateRequest): Promise<MessagesCreateResponse> {
+    const data = MessagesCreateRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "MessagesCreate", data);
+    return promise.then((data) => MessagesCreateResponse.decode(new BinaryReader(data)));
   }
 
   ServersCreate(request: ServersCreateRequest): Promise<ServersCreateResponse> {

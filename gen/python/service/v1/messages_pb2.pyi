@@ -47,26 +47,6 @@ class EmbedSendable(_message.Message):
     colour: str
     def __init__(self, icon_url: _Optional[str] = ..., url: _Optional[str] = ..., title: _Optional[str] = ..., description: _Optional[str] = ..., media: _Optional[str] = ..., colour: _Optional[str] = ...) -> None: ...
 
-class MessageIntent(_message.Message):
-    __slots__ = ("nonce", "content", "attachments", "replies", "embeds", "masquerade", "interactions", "flags")
-    NONCE_FIELD_NUMBER: _ClassVar[int]
-    CONTENT_FIELD_NUMBER: _ClassVar[int]
-    ATTACHMENTS_FIELD_NUMBER: _ClassVar[int]
-    REPLIES_FIELD_NUMBER: _ClassVar[int]
-    EMBEDS_FIELD_NUMBER: _ClassVar[int]
-    MASQUERADE_FIELD_NUMBER: _ClassVar[int]
-    INTERACTIONS_FIELD_NUMBER: _ClassVar[int]
-    FLAGS_FIELD_NUMBER: _ClassVar[int]
-    nonce: str
-    content: str
-    attachments: _containers.RepeatedScalarFieldContainer[str]
-    replies: _containers.RepeatedCompositeFieldContainer[ReplyIntent]
-    embeds: _containers.RepeatedCompositeFieldContainer[EmbedSendable]
-    masquerade: _messages_db_pb2.Masquerade
-    interactions: _messages_db_pb2.Interactions
-    flags: int
-    def __init__(self, nonce: _Optional[str] = ..., content: _Optional[str] = ..., attachments: _Optional[_Iterable[str]] = ..., replies: _Optional[_Iterable[_Union[ReplyIntent, _Mapping]]] = ..., embeds: _Optional[_Iterable[_Union[EmbedSendable, _Mapping]]] = ..., masquerade: _Optional[_Union[_messages_db_pb2.Masquerade, _Mapping]] = ..., interactions: _Optional[_Union[_messages_db_pb2.Interactions, _Mapping]] = ..., flags: _Optional[int] = ...) -> None: ...
-
 class MessagesGetRequest(_message.Message):
     __slots__ = ("channel_id", "limit", "before", "after", "sort", "nearby", "include_users")
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -102,3 +82,37 @@ class MessagesGetResponseData(_message.Message):
     users: _containers.RepeatedCompositeFieldContainer[_users_pb2.APIUser]
     members: _containers.RepeatedCompositeFieldContainer[_server_members_db_pb2.ServerMember]
     def __init__(self, messages: _Optional[_Iterable[_Union[_messages_db_pb2.Message, _Mapping]]] = ..., users: _Optional[_Iterable[_Union[_users_pb2.APIUser, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[_server_members_db_pb2.ServerMember, _Mapping]]] = ...) -> None: ...
+
+class MessagesCreateRequest(_message.Message):
+    __slots__ = ("nonce", "content", "attachments", "replies", "embeds", "masquerade", "interactions", "flags")
+    NONCE_FIELD_NUMBER: _ClassVar[int]
+    CONTENT_FIELD_NUMBER: _ClassVar[int]
+    ATTACHMENTS_FIELD_NUMBER: _ClassVar[int]
+    REPLIES_FIELD_NUMBER: _ClassVar[int]
+    EMBEDS_FIELD_NUMBER: _ClassVar[int]
+    MASQUERADE_FIELD_NUMBER: _ClassVar[int]
+    INTERACTIONS_FIELD_NUMBER: _ClassVar[int]
+    FLAGS_FIELD_NUMBER: _ClassVar[int]
+    nonce: str
+    content: str
+    attachments: _containers.RepeatedScalarFieldContainer[str]
+    replies: _containers.RepeatedCompositeFieldContainer[ReplyIntent]
+    embeds: _containers.RepeatedCompositeFieldContainer[EmbedSendable]
+    masquerade: _messages_db_pb2.Masquerade
+    interactions: _messages_db_pb2.Interactions
+    flags: int
+    def __init__(self, nonce: _Optional[str] = ..., content: _Optional[str] = ..., attachments: _Optional[_Iterable[str]] = ..., replies: _Optional[_Iterable[_Union[ReplyIntent, _Mapping]]] = ..., embeds: _Optional[_Iterable[_Union[EmbedSendable, _Mapping]]] = ..., masquerade: _Optional[_Union[_messages_db_pb2.Masquerade, _Mapping]] = ..., interactions: _Optional[_Union[_messages_db_pb2.Interactions, _Mapping]] = ..., flags: _Optional[int] = ...) -> None: ...
+
+class MessagesCreateResponse(_message.Message):
+    __slots__ = ("data", "error")
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    data: MessagesGetResponseData
+    error: _error_pb2.AppError
+    def __init__(self, data: _Optional[_Union[MessagesGetResponseData, _Mapping]] = ..., error: _Optional[_Union[_error_pb2.AppError, _Mapping]] = ...) -> None: ...
+
+class MessagesCreateResponseData(_message.Message):
+    __slots__ = ("messages",)
+    MESSAGES_FIELD_NUMBER: _ClassVar[int]
+    messages: _containers.RepeatedCompositeFieldContainer[_messages_db_pb2.Message]
+    def __init__(self, messages: _Optional[_Iterable[_Union[_messages_db_pb2.Message, _Mapping]]] = ...) -> None: ...
