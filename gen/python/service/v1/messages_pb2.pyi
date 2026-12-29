@@ -107,9 +107,9 @@ class MessagesCreateResponse(_message.Message):
     __slots__ = ("data", "error")
     DATA_FIELD_NUMBER: _ClassVar[int]
     ERROR_FIELD_NUMBER: _ClassVar[int]
-    data: MessagesGetResponseData
+    data: MessagesCreateResponseData
     error: _error_pb2.AppError
-    def __init__(self, data: _Optional[_Union[MessagesGetResponseData, _Mapping]] = ..., error: _Optional[_Union[_error_pb2.AppError, _Mapping]] = ...) -> None: ...
+    def __init__(self, data: _Optional[_Union[MessagesCreateResponseData, _Mapping]] = ..., error: _Optional[_Union[_error_pb2.AppError, _Mapping]] = ...) -> None: ...
 
 class MessagesCreateResponseData(_message.Message):
     __slots__ = ("messages",)

@@ -113,7 +113,7 @@ message MessagesCreateRequest {
 
 message MessagesCreateResponse {
   oneof response {
-    MessagesGetResponseData data = 1;
+    MessagesCreateResponseData data = 1;
     shared.v1.AppError error = 2;
   }
 }

@@ -177,7 +177,7 @@ export interface MessagesCreateRequest {
 }
 
 export interface MessagesCreateResponse {
-  data?: MessagesGetResponseData | undefined;
+  data?: MessagesCreateResponseData | undefined;
   error?: AppError | undefined;
 }
 
@@ -959,7 +959,7 @@ function createBaseMessagesCreateResponse(): MessagesCreateResponse {
 export const MessagesCreateResponse: MessageFns<MessagesCreateResponse> = {
   encode(message: MessagesCreateResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     if (message.data !== undefined) {
-      MessagesGetResponseData.encode(message.data, writer.uint32(10).fork()).join();
+      MessagesCreateResponseData.encode(message.data, writer.uint32(10).fork()).join();
     }
     if (message.error !== undefined) {
       AppError.encode(message.error, writer.uint32(18).fork()).join();
@@ -979,7 +979,7 @@ export const MessagesCreateResponse: MessageFns<MessagesCreateResponse> = {
             break;
           }
 
-          message.data = MessagesGetResponseData.decode(reader, reader.uint32());
+          message.data = MessagesCreateResponseData.decode(reader, reader.uint32());
           continue;
         }
         case 2: {
@@ -1001,7 +1001,7 @@ export const MessagesCreateResponse: MessageFns<MessagesCreateResponse> = {
 
   fromJSON(object: any): MessagesCreateResponse {
     return {
-      data: isSet(object.data) ? MessagesGetResponseData.fromJSON(object.data) : undefined,
+      data: isSet(object.data) ? MessagesCreateResponseData.fromJSON(object.data) : undefined,
       error: isSet(object.error) ? AppError.fromJSON(object.error) : undefined,
     };
   },
@@ -1009,7 +1009,7 @@ export const MessagesCreateResponse: MessageFns<MessagesCreateResponse> = {
   toJSON(message: MessagesCreateResponse): unknown {
     const obj: any = {};
     if (message.data !== undefined) {
-      obj.data = MessagesGetResponseData.toJSON(message.data);
+      obj.data = MessagesCreateResponseData.toJSON(message.data);
     }
     if (message.error !== undefined) {
       obj.error = AppError.toJSON(message.error);
@@ -1023,7 +1023,7 @@ export const MessagesCreateResponse: MessageFns<MessagesCreateResponse> = {
   fromPartial<I extends Exact<DeepPartial<MessagesCreateResponse>, I>>(object: I): MessagesCreateResponse {
     const message = createBaseMessagesCreateResponse();
     message.data = (object.data !== undefined && object.data !== null)
-      ? MessagesGetResponseData.fromPartial(object.data)
+      ? MessagesCreateResponseData.fromPartial(object.data)
       : undefined;
     message.error = (object.error !== undefined && object.error !== null)
       ? AppError.fromPartial(object.error)
