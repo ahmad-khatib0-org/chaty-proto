@@ -18,7 +18,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file service/v1/messages.proto.
  */
 export const file_service_v1_messages: GenFile = /*@__PURE__*/
-  fileDesc("ChlzZXJ2aWNlL3YxL21lc3NhZ2VzLnByb3RvEgpzZXJ2aWNlLnYxIkYKC1JlcGx5SW50ZW50EgoKAmlkGAEgASgJEg8KB21lbnRpb24YAiABKAgSGgoSZmFpbF9pZl9ub3RfZXhpc3RzGAMgASgIItMBCg1FbWJlZFNlbmRhYmxlEhUKCGljb25fdXJsGAEgASgJSACIAQESEAoDdXJsGAIgASgJSAGIAQESEgoFdGl0bGUYAyABKAlIAogBARIYCgtkZXNjcmlwdGlvbhgEIAEoCUgDiAEBEhIKBW1lZGlhGAUgASgJSASIAQESEwoGY29sb3VyGAYgASgJSAWIAQFCCwoJX2ljb25fdXJsQgYKBF91cmxCCAoGX3RpdGxlQg4KDF9kZXNjcmlwdGlvbkIICgZfbWVkaWFCCQoHX2NvbG91ciKHAgoSTWVzc2FnZXNHZXRSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSEgoFbGltaXQYAiABKANIAIgBARITCgZiZWZvcmUYAyABKAlIAYgBARISCgVhZnRlchgEIAEoCUgCiAEBEioKBHNvcnQYBSABKA4yFy5zZXJ2aWNlLnYxLk1lc3NhZ2VTb3J0SAOIAQESEwoGbmVhcmJ5GAYgASgJSASIAQESGgoNaW5jbHVkZV91c2VycxgHIAEoCEgFiAEBQggKBl9saW1pdEIJCgdfYmVmb3JlQggKBl9hZnRlckIHCgVfc29ydEIJCgdfbmVhcmJ5QhAKDl9pbmNsdWRlX3VzZXJzInwKE01lc3NhZ2VzR2V0UmVzcG9uc2USMwoEZGF0YRgBIAEoCzIjLnNlcnZpY2UudjEuTWVzc2FnZXNHZXRSZXNwb25zZURhdGFIABIkCgVlcnJvchgCIAEoCzITLnNoYXJlZC52MS5BcHBFcnJvckgAQgoKCHJlc3BvbnNlIo8BChdNZXNzYWdlc0dldFJlc3BvbnNlRGF0YRIlCghtZXNzYWdlcxgBIAMoCzITLnNlcnZpY2UudjEuTWVzc2FnZRIiCgV1c2VycxgCIAMoCzITLnNlcnZpY2UudjEuQVBJVXNlchIpCgdtZW1iZXJzGAMgAygLMhguc2VydmljZS52MS5TZXJ2ZXJNZW1iZXIi5QIKFU1lc3NhZ2VzQ3JlYXRlUmVxdWVzdBISCgVub25jZRgBIAEoCUgAiAEBEhQKB2NvbnRlbnQYAiABKAlIAYgBARITCgthdHRhY2htZW50cxgDIAMoCRIoCgdyZXBsaWVzGAQgAygLMhcuc2VydmljZS52MS5SZXBseUludGVudBIpCgZlbWJlZHMYBSADKAsyGS5zZXJ2aWNlLnYxLkVtYmVkU2VuZGFibGUSLwoKbWFzcXVlcmFkZRgGIAEoCzIWLnNlcnZpY2UudjEuTWFzcXVlcmFkZUgCiAEBEjMKDGludGVyYWN0aW9ucxgHIAEoCzIYLnNlcnZpY2UudjEuSW50ZXJhY3Rpb25zSAOIAQESEgoFZmxhZ3MYCCABKA1IBIgBAUIICgZfbm9uY2VCCgoIX2NvbnRlbnRCDQoLX21hc3F1ZXJhZGVCDwoNX2ludGVyYWN0aW9uc0IICgZfZmxhZ3MiggEKFk1lc3NhZ2VzQ3JlYXRlUmVzcG9uc2USNgoEZGF0YRgBIAEoCzImLnNlcnZpY2UudjEuTWVzc2FnZXNDcmVhdGVSZXNwb25zZURhdGFIABIkCgVlcnJvchgCIAEoCzITLnNoYXJlZC52MS5BcHBFcnJvckgAQgoKCHJlc3BvbnNlIkIKGk1lc3NhZ2VzQ3JlYXRlUmVzcG9uc2VEYXRhEiQKB21lc3NhZ2UYASABKAsyEy5zZXJ2aWNlLnYxLk1lc3NhZ2UqeQoLTWVzc2FnZVNvcnQSHAoYTUVTU0FHRV9TT1JUX1VOU1BFQ0lGSUVEEAASFwoTTUVTU0FHRV9TT1JUX0xBVEVTVBABEhcKE01FU1NBR0VfU09SVF9PTERFU1QQAhIaChZNRVNTQUdFX1NPUlRfUkVMRVZBTkNFEANiBnByb3RvMw", [file_service_v1_messages_db, file_service_v1_server_members_db, file_service_v1_users, file_shared_v1_error]);
+  fileDesc("ChlzZXJ2aWNlL3YxL21lc3NhZ2VzLnByb3RvEgpzZXJ2aWNlLnYxIkYKC1JlcGx5SW50ZW50EgoKAmlkGAEgASgJEg8KB21lbnRpb24YAiABKAgSGgoSZmFpbF9pZl9ub3RfZXhpc3RzGAMgASgIItMBCg1FbWJlZFNlbmRhYmxlEhUKCGljb25fdXJsGAEgASgJSACIAQESEAoDdXJsGAIgASgJSAGIAQESEgoFdGl0bGUYAyABKAlIAogBARIYCgtkZXNjcmlwdGlvbhgEIAEoCUgDiAEBEhIKBW1lZGlhGAUgASgJSASIAQESEwoGY29sb3VyGAYgASgJSAWIAQFCCwoJX2ljb25fdXJsQgYKBF91cmxCCAoGX3RpdGxlQg4KDF9kZXNjcmlwdGlvbkIICgZfbWVkaWFCCQoHX2NvbG91ciKHAgoSTWVzc2FnZXNHZXRSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSEgoFbGltaXQYAiABKANIAIgBARITCgZiZWZvcmUYAyABKAlIAYgBARISCgVhZnRlchgEIAEoCUgCiAEBEioKBHNvcnQYBSABKA4yFy5zZXJ2aWNlLnYxLk1lc3NhZ2VTb3J0SAOIAQESEwoGbmVhcmJ5GAYgASgJSASIAQESGgoNaW5jbHVkZV91c2VycxgHIAEoCEgFiAEBQggKBl9saW1pdEIJCgdfYmVmb3JlQggKBl9hZnRlckIHCgVfc29ydEIJCgdfbmVhcmJ5QhAKDl9pbmNsdWRlX3VzZXJzInwKE01lc3NhZ2VzR2V0UmVzcG9uc2USMwoEZGF0YRgBIAEoCzIjLnNlcnZpY2UudjEuTWVzc2FnZXNHZXRSZXNwb25zZURhdGFIABIkCgVlcnJvchgCIAEoCzITLnNoYXJlZC52MS5BcHBFcnJvckgAQgoKCHJlc3BvbnNlIo8BChdNZXNzYWdlc0dldFJlc3BvbnNlRGF0YRIlCghtZXNzYWdlcxgBIAMoCzITLnNlcnZpY2UudjEuTWVzc2FnZRIiCgV1c2VycxgCIAMoCzITLnNlcnZpY2UudjEuQVBJVXNlchIpCgdtZW1iZXJzGAMgAygLMhguc2VydmljZS52MS5TZXJ2ZXJNZW1iZXIi+QIKFU1lc3NhZ2VzQ3JlYXRlUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJEhIKBW5vbmNlGAIgASgJSACIAQESFAoHY29udGVudBgDIAEoCUgBiAEBEhMKC2F0dGFjaG1lbnRzGAQgAygJEigKB3JlcGxpZXMYBSADKAsyFy5zZXJ2aWNlLnYxLlJlcGx5SW50ZW50EikKBmVtYmVkcxgGIAMoCzIZLnNlcnZpY2UudjEuRW1iZWRTZW5kYWJsZRIvCgptYXNxdWVyYWRlGAcgASgLMhYuc2VydmljZS52MS5NYXNxdWVyYWRlSAKIAQESMwoMaW50ZXJhY3Rpb25zGAggASgLMhguc2VydmljZS52MS5JbnRlcmFjdGlvbnNIA4gBARISCgVmbGFncxgJIAEoDUgEiAEBQggKBl9ub25jZUIKCghfY29udGVudEINCgtfbWFzcXVlcmFkZUIPCg1faW50ZXJhY3Rpb25zQggKBl9mbGFncyKCAQoWTWVzc2FnZXNDcmVhdGVSZXNwb25zZRI2CgRkYXRhGAEgASgLMiYuc2VydmljZS52MS5NZXNzYWdlc0NyZWF0ZVJlc3BvbnNlRGF0YUgAEiQKBWVycm9yGAIgASgLMhMuc2hhcmVkLnYxLkFwcEVycm9ySABCCgoIcmVzcG9uc2UiQgoaTWVzc2FnZXNDcmVhdGVSZXNwb25zZURhdGESJAoHbWVzc2FnZRgBIAEoCzITLnNlcnZpY2UudjEuTWVzc2FnZSp5CgtNZXNzYWdlU29ydBIcChhNRVNTQUdFX1NPUlRfVU5TUEVDSUZJRUQQABIXChNNRVNTQUdFX1NPUlRfTEFURVNUEAESFwoTTUVTU0FHRV9TT1JUX09MREVTVBACEhoKFk1FU1NBR0VfU09SVF9SRUxFVkFOQ0UQA2IGcHJvdG8z", [file_service_v1_messages_db, file_service_v1_server_members_db, file_service_v1_users, file_shared_v1_error]);
 
 /**
  * *  What this message should reply to and how 
@@ -238,30 +238,35 @@ export const MessagesGetResponseDataSchema: GenMessage<MessagesGetResponseData> 
  */
 export type MessagesCreateRequest = Message<"service.v1.MessagesCreateRequest"> & {
   /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
    * @description Unique token to prevent duplicate message sending
    *
-   * @generated from field: optional string nonce = 1;
+   * @generated from field: optional string nonce = 2;
    */
   nonce?: string;
 
   /**
    * @description Message content to send
    *
-   * @generated from field: optional string content = 2;
+   * @generated from field: optional string content = 3;
    */
   content?: string;
 
   /**
    * @description Attachments to include in message
    *
-   * @generated from field: repeated string attachments = 3;
+   * @generated from field: repeated string attachments = 4;
    */
   attachments: string[];
 
   /**
    * @description Messages to reply to
    *
-   * @generated from field: repeated service.v1.ReplyIntent replies = 4;
+   * @generated from field: repeated service.v1.ReplyIntent replies = 5;
    */
   replies: ReplyIntent[];
 
@@ -270,21 +275,21 @@ export type MessagesCreateRequest = Message<"service.v1.MessagesCreateRequest"> 
    *
    * Text embed content contributes to the content length cap
    *
-   * @generated from field: repeated service.v1.EmbedSendable embeds = 5;
+   * @generated from field: repeated service.v1.EmbedSendable embeds = 6;
    */
   embeds: EmbedSendable[];
 
   /**
    * @description Masquerade to apply to this message
    *
-   * @generated from field: optional service.v1.Masquerade masquerade = 6;
+   * @generated from field: optional service.v1.Masquerade masquerade = 7;
    */
   masquerade?: Masquerade;
 
   /**
    * @description Information about how this message should be interacted with
    *
-   * @generated from field: optional service.v1.Interactions interactions = 7;
+   * @generated from field: optional service.v1.Interactions interactions = 8;
    */
   interactions?: Interactions;
 
@@ -292,7 +297,7 @@ export type MessagesCreateRequest = Message<"service.v1.MessagesCreateRequest"> 
    * Format: uint32
    * @description Bitfield of message flags
    *
-   * @generated from field: optional uint32 flags = 8;
+   * @generated from field: optional uint32 flags = 9;
    */
   flags?: number;
 };

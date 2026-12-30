@@ -84,7 +84,8 @@ class MessagesGetResponseData(_message.Message):
     def __init__(self, messages: _Optional[_Iterable[_Union[_messages_db_pb2.Message, _Mapping]]] = ..., users: _Optional[_Iterable[_Union[_users_pb2.APIUser, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[_server_members_db_pb2.ServerMember, _Mapping]]] = ...) -> None: ...
 
 class MessagesCreateRequest(_message.Message):
-    __slots__ = ("nonce", "content", "attachments", "replies", "embeds", "masquerade", "interactions", "flags")
+    __slots__ = ("channel_id", "nonce", "content", "attachments", "replies", "embeds", "masquerade", "interactions", "flags")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     NONCE_FIELD_NUMBER: _ClassVar[int]
     CONTENT_FIELD_NUMBER: _ClassVar[int]
     ATTACHMENTS_FIELD_NUMBER: _ClassVar[int]
@@ -93,6 +94,7 @@ class MessagesCreateRequest(_message.Message):
     MASQUERADE_FIELD_NUMBER: _ClassVar[int]
     INTERACTIONS_FIELD_NUMBER: _ClassVar[int]
     FLAGS_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
     nonce: str
     content: str
     attachments: _containers.RepeatedScalarFieldContainer[str]
@@ -101,7 +103,7 @@ class MessagesCreateRequest(_message.Message):
     masquerade: _messages_db_pb2.Masquerade
     interactions: _messages_db_pb2.Interactions
     flags: int
-    def __init__(self, nonce: _Optional[str] = ..., content: _Optional[str] = ..., attachments: _Optional[_Iterable[str]] = ..., replies: _Optional[_Iterable[_Union[ReplyIntent, _Mapping]]] = ..., embeds: _Optional[_Iterable[_Union[EmbedSendable, _Mapping]]] = ..., masquerade: _Optional[_Union[_messages_db_pb2.Masquerade, _Mapping]] = ..., interactions: _Optional[_Union[_messages_db_pb2.Interactions, _Mapping]] = ..., flags: _Optional[int] = ...) -> None: ...
+    def __init__(self, channel_id: _Optional[str] = ..., nonce: _Optional[str] = ..., content: _Optional[str] = ..., attachments: _Optional[_Iterable[str]] = ..., replies: _Optional[_Iterable[_Union[ReplyIntent, _Mapping]]] = ..., embeds: _Optional[_Iterable[_Union[EmbedSendable, _Mapping]]] = ..., masquerade: _Optional[_Union[_messages_db_pb2.Masquerade, _Mapping]] = ..., interactions: _Optional[_Union[_messages_db_pb2.Interactions, _Mapping]] = ..., flags: _Optional[int] = ...) -> None: ...
 
 class MessagesCreateResponse(_message.Message):
     __slots__ = ("data", "error")

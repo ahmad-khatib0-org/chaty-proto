@@ -143,6 +143,7 @@ export interface MessagesGetResponseData {
 
 /** Data message for sending */
 export interface MessagesCreateRequest {
+  channelId: string;
   /** @description Unique token to prevent duplicate message sending */
   nonce?:
     | string
@@ -767,6 +768,7 @@ export const MessagesGetResponseData: MessageFns<MessagesGetResponseData> = {
 
 function createBaseMessagesCreateRequest(): MessagesCreateRequest {
   return {
+    channelId: "",
     nonce: undefined,
     content: undefined,
     attachments: [],
@@ -780,29 +782,32 @@ function createBaseMessagesCreateRequest(): MessagesCreateRequest {
 
 export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
   encode(message: MessagesCreateRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.channelId !== "") {
+      writer.uint32(10).string(message.channelId);
+    }
     if (message.nonce !== undefined) {
-      writer.uint32(10).string(message.nonce);
+      writer.uint32(18).string(message.nonce);
     }
     if (message.content !== undefined) {
-      writer.uint32(18).string(message.content);
+      writer.uint32(26).string(message.content);
     }
     for (const v of message.attachments) {
-      writer.uint32(26).string(v!);
+      writer.uint32(34).string(v!);
     }
     for (const v of message.replies) {
-      ReplyIntent.encode(v!, writer.uint32(34).fork()).join();
+      ReplyIntent.encode(v!, writer.uint32(42).fork()).join();
     }
     for (const v of message.embeds) {
-      EmbedSendable.encode(v!, writer.uint32(42).fork()).join();
+      EmbedSendable.encode(v!, writer.uint32(50).fork()).join();
     }
     if (message.masquerade !== undefined) {
-      Masquerade.encode(message.masquerade, writer.uint32(50).fork()).join();
+      Masquerade.encode(message.masquerade, writer.uint32(58).fork()).join();
     }
     if (message.interactions !== undefined) {
-      Interactions.encode(message.interactions, writer.uint32(58).fork()).join();
+      Interactions.encode(message.interactions, writer.uint32(66).fork()).join();
     }
     if (message.flags !== undefined) {
-      writer.uint32(64).uint32(message.flags);
+      writer.uint32(72).uint32(message.flags);
     }
     return writer;
   },
@@ -819,7 +824,7 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
             break;
           }
 
-          message.nonce = reader.string();
+          message.channelId = reader.string();
           continue;
         }
         case 2: {
@@ -827,7 +832,7 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
             break;
           }
 
-          message.content = reader.string();
+          message.nonce = reader.string();
           continue;
         }
         case 3: {
@@ -835,7 +840,7 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
             break;
           }
 
-          message.attachments.push(reader.string());
+          message.content = reader.string();
           continue;
         }
         case 4: {
@@ -843,7 +848,7 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
             break;
           }
 
-          message.replies.push(ReplyIntent.decode(reader, reader.uint32()));
+          message.attachments.push(reader.string());
           continue;
         }
         case 5: {
@@ -851,7 +856,7 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
             break;
           }
 
-          message.embeds.push(EmbedSendable.decode(reader, reader.uint32()));
+          message.replies.push(ReplyIntent.decode(reader, reader.uint32()));
           continue;
         }
         case 6: {
@@ -859,7 +864,7 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
             break;
           }
 
-          message.masquerade = Masquerade.decode(reader, reader.uint32());
+          message.embeds.push(EmbedSendable.decode(reader, reader.uint32()));
           continue;
         }
         case 7: {
@@ -867,11 +872,19 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
             break;
           }
 
-          message.interactions = Interactions.decode(reader, reader.uint32());
+          message.masquerade = Masquerade.decode(reader, reader.uint32());
           continue;
         }
         case 8: {
-          if (tag !== 64) {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.interactions = Interactions.decode(reader, reader.uint32());
+          continue;
+        }
+        case 9: {
+          if (tag !== 72) {
             break;
           }
 
@@ -889,6 +902,7 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
 
   fromJSON(object: any): MessagesCreateRequest {
     return {
+      channelId: isSet(object.channelId) ? globalThis.String(object.channelId) : "",
       nonce: isSet(object.nonce) ? globalThis.String(object.nonce) : undefined,
       content: isSet(object.content) ? globalThis.String(object.content) : undefined,
       attachments: globalThis.Array.isArray(object?.attachments)
@@ -904,6 +918,9 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
 
   toJSON(message: MessagesCreateRequest): unknown {
     const obj: any = {};
+    if (message.channelId !== "") {
+      obj.channelId = message.channelId;
+    }
     if (message.nonce !== undefined) {
       obj.nonce = message.nonce;
     }
@@ -936,6 +953,7 @@ export const MessagesCreateRequest: MessageFns<MessagesCreateRequest> = {
   },
   fromPartial<I extends Exact<DeepPartial<MessagesCreateRequest>, I>>(object: I): MessagesCreateRequest {
     const message = createBaseMessagesCreateRequest();
+    message.channelId = object.channelId ?? "";
     message.nonce = object.nonce ?? undefined;
     message.content = object.content ?? undefined;
     message.attachments = object.attachments?.map((e) => e) || [];

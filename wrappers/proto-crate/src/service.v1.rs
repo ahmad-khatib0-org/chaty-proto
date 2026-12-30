@@ -1567,32 +1567,34 @@ pub struct MessagesGetResponseData {
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MessagesCreateRequest {
+    #[prost(string, tag = "1")]
+    pub channel_id: ::prost::alloc::string::String,
     /// @description Unique token to prevent duplicate message sending
-    #[prost(string, optional, tag = "1")]
+    #[prost(string, optional, tag = "2")]
     pub nonce: ::core::option::Option<::prost::alloc::string::String>,
     /// @description Message content to send
-    #[prost(string, optional, tag = "2")]
+    #[prost(string, optional, tag = "3")]
     pub content: ::core::option::Option<::prost::alloc::string::String>,
     /// @description Attachments to include in message
-    #[prost(string, repeated, tag = "3")]
+    #[prost(string, repeated, tag = "4")]
     pub attachments: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
     /// @description Messages to reply to
-    #[prost(message, repeated, tag = "4")]
+    #[prost(message, repeated, tag = "5")]
     pub replies: ::prost::alloc::vec::Vec<ReplyIntent>,
     /// @description Embeds to include in message
     ///
     /// Text embed content contributes to the content length cap
-    #[prost(message, repeated, tag = "5")]
+    #[prost(message, repeated, tag = "6")]
     pub embeds: ::prost::alloc::vec::Vec<EmbedSendable>,
     /// @description Masquerade to apply to this message
-    #[prost(message, optional, tag = "6")]
+    #[prost(message, optional, tag = "7")]
     pub masquerade: ::core::option::Option<Masquerade>,
     /// @description Information about how this message should be interacted with
-    #[prost(message, optional, tag = "7")]
+    #[prost(message, optional, tag = "8")]
     pub interactions: ::core::option::Option<Interactions>,
     /// Format: uint32
     /// @description Bitfield of message flags
-    #[prost(uint32, optional, tag = "8")]
+    #[prost(uint32, optional, tag = "9")]
     pub flags: ::core::option::Option<u32>,
 }
 #[derive(serde::Serialize, serde::Deserialize)]

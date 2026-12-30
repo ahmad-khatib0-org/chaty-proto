@@ -83,32 +83,33 @@ message MessagesGetResponseData {
 
 // Data message for sending
 message MessagesCreateRequest {
+  string channel_id = 1;
   // @description Unique token to prevent duplicate message sending
-  optional string nonce = 1;
+  optional string nonce = 2;
 
   // @description Message content to send
-  optional string content = 2;
+  optional string content = 3;
 
   // @description Attachments to include in message
-  repeated string attachments = 3;
+  repeated string attachments = 4;
 
   // @description Messages to reply to
-  repeated ReplyIntent replies = 4;
+  repeated ReplyIntent replies = 5;
 
   // @description Embeds to include in message
   //
   // Text embed content contributes to the content length cap
-  repeated EmbedSendable embeds = 5;
+  repeated EmbedSendable embeds = 6;
 
   // @description Masquerade to apply to this message
-  optional service.v1.Masquerade masquerade = 6;
+  optional service.v1.Masquerade masquerade = 7;
 
   // @description Information about how this message should be interacted with
-  optional service.v1.Interactions interactions = 7;
+  optional service.v1.Interactions interactions = 8;
 
   // Format: uint32
   // @description Bitfield of message flags
-  optional uint32 flags = 8;
+  optional uint32 flags = 9;
 }
 
 message MessagesCreateResponse {
