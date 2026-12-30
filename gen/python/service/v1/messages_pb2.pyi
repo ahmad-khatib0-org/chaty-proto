@@ -112,7 +112,7 @@ class MessagesCreateResponse(_message.Message):
     def __init__(self, data: _Optional[_Union[MessagesCreateResponseData, _Mapping]] = ..., error: _Optional[_Union[_error_pb2.AppError, _Mapping]] = ...) -> None: ...
 
 class MessagesCreateResponseData(_message.Message):
-    __slots__ = ("messages",)
-    MESSAGES_FIELD_NUMBER: _ClassVar[int]
-    messages: _containers.RepeatedCompositeFieldContainer[_messages_db_pb2.Message]
-    def __init__(self, messages: _Optional[_Iterable[_Union[_messages_db_pb2.Message, _Mapping]]] = ...) -> None: ...
+    __slots__ = ("message",)
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    message: _messages_db_pb2.Message
+    def __init__(self, message: _Optional[_Union[_messages_db_pb2.Message, _Mapping]] = ...) -> None: ...

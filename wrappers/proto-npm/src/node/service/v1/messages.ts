@@ -182,7 +182,7 @@ export interface MessagesCreateResponse {
 }
 
 export interface MessagesCreateResponseData {
-  messages: Message[];
+  message?: Message | undefined;
 }
 
 function createBaseReplyIntent(): ReplyIntent {
@@ -1030,13 +1030,13 @@ export const MessagesCreateResponse: MessageFns<MessagesCreateResponse> = {
 };
 
 function createBaseMessagesCreateResponseData(): MessagesCreateResponseData {
-  return { messages: [] };
+  return { message: undefined };
 }
 
 export const MessagesCreateResponseData: MessageFns<MessagesCreateResponseData> = {
   encode(message: MessagesCreateResponseData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.messages) {
-      Message.encode(v!, writer.uint32(10).fork()).join();
+    if (message.message !== undefined) {
+      Message.encode(message.message, writer.uint32(10).fork()).join();
     }
     return writer;
   },
@@ -1053,7 +1053,7 @@ export const MessagesCreateResponseData: MessageFns<MessagesCreateResponseData> 
             break;
           }
 
-          message.messages.push(Message.decode(reader, reader.uint32()));
+          message.message = Message.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -1066,15 +1066,13 @@ export const MessagesCreateResponseData: MessageFns<MessagesCreateResponseData> 
   },
 
   fromJSON(object: any): MessagesCreateResponseData {
-    return {
-      messages: globalThis.Array.isArray(object?.messages) ? object.messages.map((e: any) => Message.fromJSON(e)) : [],
-    };
+    return { message: isSet(object.message) ? Message.fromJSON(object.message) : undefined };
   },
 
   toJSON(message: MessagesCreateResponseData): unknown {
     const obj: any = {};
-    if (message.messages?.length) {
-      obj.messages = message.messages.map((e) => Message.toJSON(e));
+    if (message.message !== undefined) {
+      obj.message = Message.toJSON(message.message);
     }
     return obj;
   },
@@ -1084,7 +1082,9 @@ export const MessagesCreateResponseData: MessageFns<MessagesCreateResponseData> 
   },
   fromPartial<I extends Exact<DeepPartial<MessagesCreateResponseData>, I>>(object: I): MessagesCreateResponseData {
     const message = createBaseMessagesCreateResponseData();
-    message.messages = object.messages?.map((e) => Message.fromPartial(e)) || [];
+    message.message = (object.message !== undefined && object.message !== null)
+      ? Message.fromPartial(object.message)
+      : undefined;
     return message;
   },
 };

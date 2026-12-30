@@ -1615,8 +1615,8 @@ pub mod messages_create_response {
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MessagesCreateResponseData {
-    #[prost(message, repeated, tag = "1")]
-    pub messages: ::prost::alloc::vec::Vec<Message>,
+    #[prost(message, optional, tag = "1")]
+    pub message: ::core::option::Option<Message>,
 }
 /// Message sort direction
 #[derive(serde::Serialize, serde::Deserialize)]

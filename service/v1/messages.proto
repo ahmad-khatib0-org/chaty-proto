@@ -119,5 +119,5 @@ message MessagesCreateResponse {
 }
 
 message MessagesCreateResponseData {
-  repeated service.v1.Message messages = 1;
+  service.v1.Message message = 1;
 }
