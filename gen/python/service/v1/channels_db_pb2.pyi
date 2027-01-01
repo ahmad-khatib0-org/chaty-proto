@@ -71,7 +71,7 @@ class ChannelDirectMessage(_message.Message):
     def __init__(self, active: bool = ..., recipients: _Optional[_Iterable[str]] = ..., last_message_id: _Optional[str] = ...) -> None: ...
 
 class Channel(_message.Message):
-    __slots__ = ("id", "channel_type", "saved", "direct", "group", "text", "voice_max_users", "created_at", "updated_at")
+    __slots__ = ("id", "channel_type", "saved", "direct", "group", "text", "voice_max_users", "slowmode", "created_at", "updated_at")
     ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_TYPE_FIELD_NUMBER: _ClassVar[int]
     SAVED_FIELD_NUMBER: _ClassVar[int]
@@ -79,6 +79,7 @@ class Channel(_message.Message):
     GROUP_FIELD_NUMBER: _ClassVar[int]
     TEXT_FIELD_NUMBER: _ClassVar[int]
     VOICE_MAX_USERS_FIELD_NUMBER: _ClassVar[int]
+    SLOWMODE_FIELD_NUMBER: _ClassVar[int]
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
     id: str
@@ -88,6 +89,7 @@ class Channel(_message.Message):
     group: ChannelGroup
     text: ChannelText
     voice_max_users: int
+    slowmode: int
     created_at: int
     updated_at: int
-    def __init__(self, id: _Optional[str] = ..., channel_type: _Optional[str] = ..., saved: _Optional[_Union[ChannelSavedMessages, _Mapping]] = ..., direct: _Optional[_Union[ChannelDirectMessage, _Mapping]] = ..., group: _Optional[_Union[ChannelGroup, _Mapping]] = ..., text: _Optional[_Union[ChannelText, _Mapping]] = ..., voice_max_users: _Optional[int] = ..., created_at: _Optional[int] = ..., updated_at: _Optional[int] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., channel_type: _Optional[str] = ..., saved: _Optional[_Union[ChannelSavedMessages, _Mapping]] = ..., direct: _Optional[_Union[ChannelDirectMessage, _Mapping]] = ..., group: _Optional[_Union[ChannelGroup, _Mapping]] = ..., text: _Optional[_Union[ChannelText, _Mapping]] = ..., voice_max_users: _Optional[int] = ..., slowmode: _Optional[int] = ..., created_at: _Optional[int] = ..., updated_at: _Optional[int] = ...) -> None: ...

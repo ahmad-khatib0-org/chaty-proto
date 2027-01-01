@@ -115,7 +115,11 @@ export interface Channel {
     | ChannelText
     | undefined;
   /** Maximum users allowed in voice channel */
-  voiceMaxUsers?: number | undefined;
+  voiceMaxUsers?:
+    | number
+    | undefined;
+  /** The channel's slowmode delay in seconds */
+  slowmode?: bigint | undefined;
   createdAt: bigint;
   updatedAt: bigint;
 }
@@ -756,6 +760,7 @@ function createBaseChannel(): Channel {
     group: undefined,
     text: undefined,
     voiceMaxUsers: undefined,
+    slowmode: undefined,
     createdAt: 0n,
     updatedAt: 0n,
   };
@@ -784,17 +789,23 @@ export const Channel: MessageFns<Channel> = {
     if (message.voiceMaxUsers !== undefined) {
       writer.uint32(56).int32(message.voiceMaxUsers);
     }
+    if (message.slowmode !== undefined) {
+      if (BigInt.asIntN(64, message.slowmode) !== message.slowmode) {
+        throw new globalThis.Error("value provided for field message.slowmode of type int64 too large");
+      }
+      writer.uint32(64).int64(message.slowmode);
+    }
     if (message.createdAt !== 0n) {
       if (BigInt.asIntN(64, message.createdAt) !== message.createdAt) {
         throw new globalThis.Error("value provided for field message.createdAt of type int64 too large");
       }
-      writer.uint32(64).int64(message.createdAt);
+      writer.uint32(72).int64(message.createdAt);
     }
     if (message.updatedAt !== 0n) {
       if (BigInt.asIntN(64, message.updatedAt) !== message.updatedAt) {
         throw new globalThis.Error("value provided for field message.updatedAt of type int64 too large");
       }
-      writer.uint32(72).int64(message.updatedAt);
+      writer.uint32(80).int64(message.updatedAt);
     }
     return writer;
   },
@@ -867,11 +878,19 @@ export const Channel: MessageFns<Channel> = {
             break;
           }
 
-          message.createdAt = reader.int64() as bigint;
+          message.slowmode = reader.int64() as bigint;
           continue;
         }
         case 9: {
           if (tag !== 72) {
+            break;
+          }
+
+          message.createdAt = reader.int64() as bigint;
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
             break;
           }
 
@@ -896,6 +915,7 @@ export const Channel: MessageFns<Channel> = {
       group: isSet(object.group) ? ChannelGroup.fromJSON(object.group) : undefined,
       text: isSet(object.text) ? ChannelText.fromJSON(object.text) : undefined,
       voiceMaxUsers: isSet(object.voiceMaxUsers) ? globalThis.Number(object.voiceMaxUsers) : undefined,
+      slowmode: isSet(object.slowmode) ? BigInt(object.slowmode) : undefined,
       createdAt: isSet(object.createdAt) ? BigInt(object.createdAt) : 0n,
       updatedAt: isSet(object.updatedAt) ? BigInt(object.updatedAt) : 0n,
     };
@@ -923,6 +943,9 @@ export const Channel: MessageFns<Channel> = {
     }
     if (message.voiceMaxUsers !== undefined) {
       obj.voiceMaxUsers = Math.round(message.voiceMaxUsers);
+    }
+    if (message.slowmode !== undefined) {
+      obj.slowmode = message.slowmode.toString();
     }
     if (message.createdAt !== 0n) {
       obj.createdAt = message.createdAt.toString();
@@ -953,6 +976,7 @@ export const Channel: MessageFns<Channel> = {
       ? ChannelText.fromPartial(object.text)
       : undefined;
     message.voiceMaxUsers = object.voiceMaxUsers ?? undefined;
+    message.slowmode = object.slowmode ?? undefined;
     message.createdAt = object.createdAt ?? 0n;
     message.updatedAt = object.updatedAt ?? 0n;
     return message;

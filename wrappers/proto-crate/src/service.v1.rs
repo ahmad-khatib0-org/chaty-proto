@@ -164,9 +164,12 @@ pub struct Channel {
     /// Maximum users allowed in voice channel
     #[prost(int32, optional, tag = "7")]
     pub voice_max_users: ::core::option::Option<i32>,
-    #[prost(int64, tag = "8")]
-    pub created_at: i64,
+    /// The channel's slowmode delay in seconds
+    #[prost(int64, optional, tag = "8")]
+    pub slowmode: ::core::option::Option<i64>,
     #[prost(int64, tag = "9")]
+    pub created_at: i64,
+    #[prost(int64, tag = "10")]
     pub updated_at: i64,
 }
 /// Channel Unread

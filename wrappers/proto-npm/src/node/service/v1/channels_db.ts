@@ -115,7 +115,11 @@ export interface Channel {
     | ChannelText
     | undefined;
   /** Maximum users allowed in voice channel */
-  voiceMaxUsers?: number | undefined;
+  voiceMaxUsers?:
+    | number
+    | undefined;
+  /** The channel's slowmode delay in seconds */
+  slowmode?: number | undefined;
   createdAt: number;
   updatedAt: number;
 }
@@ -753,6 +757,7 @@ function createBaseChannel(): Channel {
     group: undefined,
     text: undefined,
     voiceMaxUsers: undefined,
+    slowmode: undefined,
     createdAt: 0,
     updatedAt: 0,
   };
@@ -781,11 +786,14 @@ export const Channel: MessageFns<Channel> = {
     if (message.voiceMaxUsers !== undefined) {
       writer.uint32(56).int32(message.voiceMaxUsers);
     }
+    if (message.slowmode !== undefined) {
+      writer.uint32(64).int64(message.slowmode);
+    }
     if (message.createdAt !== 0) {
-      writer.uint32(64).int64(message.createdAt);
+      writer.uint32(72).int64(message.createdAt);
     }
     if (message.updatedAt !== 0) {
-      writer.uint32(72).int64(message.updatedAt);
+      writer.uint32(80).int64(message.updatedAt);
     }
     return writer;
   },
@@ -858,11 +866,19 @@ export const Channel: MessageFns<Channel> = {
             break;
           }
 
-          message.createdAt = longToNumber(reader.int64());
+          message.slowmode = longToNumber(reader.int64());
           continue;
         }
         case 9: {
           if (tag !== 72) {
+            break;
+          }
+
+          message.createdAt = longToNumber(reader.int64());
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
             break;
           }
 
@@ -887,6 +903,7 @@ export const Channel: MessageFns<Channel> = {
       group: isSet(object.group) ? ChannelGroup.fromJSON(object.group) : undefined,
       text: isSet(object.text) ? ChannelText.fromJSON(object.text) : undefined,
       voiceMaxUsers: isSet(object.voiceMaxUsers) ? globalThis.Number(object.voiceMaxUsers) : undefined,
+      slowmode: isSet(object.slowmode) ? globalThis.Number(object.slowmode) : undefined,
       createdAt: isSet(object.createdAt) ? globalThis.Number(object.createdAt) : 0,
       updatedAt: isSet(object.updatedAt) ? globalThis.Number(object.updatedAt) : 0,
     };
@@ -914,6 +931,9 @@ export const Channel: MessageFns<Channel> = {
     }
     if (message.voiceMaxUsers !== undefined) {
       obj.voiceMaxUsers = Math.round(message.voiceMaxUsers);
+    }
+    if (message.slowmode !== undefined) {
+      obj.slowmode = Math.round(message.slowmode);
     }
     if (message.createdAt !== 0) {
       obj.createdAt = Math.round(message.createdAt);
@@ -944,6 +964,7 @@ export const Channel: MessageFns<Channel> = {
       ? ChannelText.fromPartial(object.text)
       : undefined;
     message.voiceMaxUsers = object.voiceMaxUsers ?? undefined;
+    message.slowmode = object.slowmode ?? undefined;
     message.createdAt = object.createdAt ?? 0;
     message.updatedAt = object.updatedAt ?? 0;
     return message;
